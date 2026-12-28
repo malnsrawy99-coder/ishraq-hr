@@ -730,8 +730,7 @@ function doLogin() {
   const account = accounts.find(a => a.username.trim() === username && a.password.trim() === password);
   if (!account) {
     const available = accounts.map(a => `• ${a.username} / ${a.password}`).join('\n');
-    alert(`❌ اسم المستخدم أو كلمة المرور غير صحيحة\n\n💡 الحسابات المتاحة:\n${available}\n\n💡 أو اضغط "دخول سريع كمدير"`);
-    return;
+    alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة');
   }
   const user = { name: account.name, title: account.title, initial: account.initial, role: account.role, isAdmin: account.isAdmin, canManage: account.canManage, phone: account.phone, username: account.username };
   localStorage.setItem('user', JSON.stringify(user));
