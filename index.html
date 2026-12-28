@@ -29,18 +29,6 @@ body{background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smooth
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary-light);background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.15)}
 .btn-login{width:100%;padding:16px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:.3s;margin-top:8px;min-height:54px;letter-spacing:1px;box-shadow:0 8px 20px rgba(30,58,138,.3)}
 .btn-login:active{transform:scale(.98)}
-.quick-login{display:flex;gap:8px;margin-top:12px}
-.quick-login button{flex:1;padding:12px;border:none;border-radius:12px;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:.2s;min-height:46px}
-.quick-admin{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 4px 12px rgba(245,158,11,.3)}
-.quick-fix{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 4px 12px rgba(139,92,246,.3)}
-.quick-login button:active{transform:scale(.97)}
-.acc-hint{background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(30,58,138,.04));border:1px dashed rgba(59,130,246,.3);border-radius:12px;padding:12px;margin-top:14px;text-align:right;font-size:11.5px;color:var(--text);font-weight:600;line-height:1.9}
-.acc-hint b{color:var(--primary);font-weight:800}
-.cloud-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;margin-top:10px;background:rgba(16,185,129,.1);color:var(--success)}
-.cloud-status.offline{background:rgba(239,68,68,.1);color:var(--danger)}
-.cloud-status.syncing{background:rgba(245,158,11,.1);color:var(--gold)}
-.cloud-dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:cloudPulse 1.5s ease-in-out infinite}
-@keyframes cloudPulse{0%,100%{opacity:1}50%{opacity:.4}}
 .app-container{display:none;min-height:100vh}
 .app-container.active{display:block}
 .sidebar{width:var(--sidebar-width);background:linear-gradient(180deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:20px 0;height:100vh;height:100dvh;position:fixed;right:0;top:0;overflow-y:auto;z-index:100;box-shadow:-4px 0 20px rgba(0,0,0,.1);transition:transform .3s ease}
@@ -54,7 +42,6 @@ body{background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smooth
 .nav-item.active{background:rgba(59,130,246,.2);color:#fff;border-right-color:var(--gold)}
 .nav-icon{font-size:20px;margin-left:12px;width:26px;text-align:center}
 .menu-toggle{display:none;width:44px;height:44px;border-radius:12px;background:var(--bg);border:none;font-size:22px;cursor:pointer;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
-.menu-toggle:active{background:var(--primary-light);color:#fff}
 .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:99}
 .sidebar-overlay.active{display:block}
 .main-content{margin-right:var(--sidebar-width);min-height:100vh;display:flex;flex-direction:column}
@@ -73,7 +60,6 @@ body{background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smooth
 .content{padding:20px 24px;flex:1}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
 .stat-card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid rgba(226,232,240,.5);position:relative;overflow:hidden;transition:.3s;animation:cardIn .4s ease backwards}
-.stat-card:active{transform:scale(.98)}
 @keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .stat-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--primary)}
 .stat-card.success::before{background:var(--success)}
@@ -101,12 +87,10 @@ tbody tr{transition:.2s}
 tbody tr:hover{background:rgba(59,130,246,.03)}
 .emp-name{display:flex;align-items:center;gap:12px;font-weight:700}
 .emp-avatar{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px;flex-shrink:0;overflow:hidden}
-.emp-avatar img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .btn{padding:12px 20px;border:none;border-radius:12px;font-size:14.5px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px;min-height:46px;white-space:nowrap;user-select:none}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;box-shadow:0 6px 15px rgba(30,58,138,.3)}
 .btn-outline{background:var(--bg);color:var(--text);border:2px solid var(--border)}
-.btn-outline:active{background:var(--border)}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
 .badge.success{background:rgba(16,185,129,.1);color:var(--success)}
 .badge.warning{background:rgba(245,158,11,.1);color:var(--gold)}
@@ -121,7 +105,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .fingerprint-section p{color:var(--text-light);font-size:13.5px;margin-bottom:25px}
 .fingerprint-btn{width:180px;height:180px;border-radius:50%;background:linear-gradient(145deg,#fff,#e8eef7);border:none;cursor:pointer;margin:0 auto;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(30,58,138,.25),0 0 0 12px rgba(59,130,246,.08),0 0 0 24px rgba(59,130,246,.04);transition:.4s;animation:fpPulse 2.5s ease-in-out infinite}
 @keyframes fpPulse{0%,100%{box-shadow:0 20px 50px rgba(30,58,138,.25),0 0 0 12px rgba(59,130,246,.08),0 0 0 24px rgba(59,130,246,.04)}50%{box-shadow:0 20px 60px rgba(30,58,138,.35),0 0 0 20px rgba(59,130,246,.12),0 0 0 40px rgba(59,130,246,.04)}}
-.fingerprint-btn:active{transform:scale(.95)}
 .fingerprint-btn svg{width:100px;height:100px;color:var(--primary)}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
 .modal-overlay.active{display:flex}
@@ -130,7 +113,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .modal-header{padding:20px 22px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;display:flex;justify-content:space-between;align-items:center;border-radius:22px 22px 0 0;position:sticky;top:0;z-index:5}
 .modal-header h2{font-size:17px;font-weight:800}
 .modal-close{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
-.modal-close:active{background:rgba(255,255,255,.3);transform:rotate(90deg)}
 .modal-body{padding:22px}
 .modal-actions{display:flex;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border);flex-wrap:wrap}
 .modal-actions .btn{flex:1;justify-content:center;min-width:100px}
@@ -138,14 +120,12 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .time-grid .time-label{font-size:11.5px;color:var(--text-light);font-weight:700;display:block;margin-bottom:4px}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:14px 24px;border-radius:14px;font-size:14.5px;font-weight:700;box-shadow:0 10px 30px rgba(16,185,129,.4);z-index:10000;opacity:0;transition:.3s;pointer-events:none;font-family:'Cairo',sans-serif;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.error{background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 10px 30px rgba(239,68,68,.4)}
+.toast.error{background:linear-gradient(135deg,#ef4444,#b91c1c)}
 .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:90;padding:6px 4px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 .bottom-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;color:var(--text-light);text-decoration:none;font-size:10.5px;font-weight:700;cursor:pointer;transition:.2s;border-radius:12px;min-height:58px;font-family:'Cairo',sans-serif;user-select:none}
-.bottom-nav-item:active{background:var(--bg);transform:scale(.95)}
 .bottom-nav-item.active{color:var(--primary);background:rgba(59,130,246,.08)}
 .bottom-nav-icon{font-size:22px;line-height:1}
 .task-card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid rgba(226,232,240,.5);margin-bottom:16px;position:relative;overflow:hidden;transition:.3s}
-.task-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(30,58,138,.1)}
 .task-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--primary)}
 .task-card.high::before{background:var(--danger)}
 .task-card.medium::before{background:var(--gold)}
@@ -177,7 +157,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .task-actions{display:flex;gap:8px}
 .checkbox-group{display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:var(--bg);border-radius:12px;max-height:200px;overflow-y:auto}
 .checkbox-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-radius:10px;border:2px solid var(--border);cursor:pointer;font-size:13px;font-weight:700;transition:.2s}
-.checkbox-item:hover{border-color:var(--primary-light)}
 .checkbox-item input{width:18px;height:18px;cursor:pointer;accent-color:var(--primary)}
 .profile-photo{width:130px;height:130px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:800;overflow:hidden;box-shadow:0 10px 30px rgba(30,58,138,.25);border:4px solid #fff}
 .profile-photo img{width:100%;height:100%;object-fit:cover}
@@ -197,7 +176,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .report-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
 .report-table th{background:var(--primary);color:#fff;padding:12px;font-size:12.5px;font-weight:800;text-align:right}
 .report-table td{padding:11px 12px;font-size:13px;border-bottom:1px solid var(--border);font-weight:600}
-.report-table tr:last-child td{border-bottom:none}
 .week-selector{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;padding:14px;background:var(--bg);border-radius:12px}
 .week-selector label{font-size:13px;font-weight:700;color:var(--text)}
 .week-selector select{padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-weight:700;font-family:'Cairo',sans-serif;background:#fff;cursor:pointer}
@@ -205,8 +183,7 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .report-summary-box h4{font-size:14px;font-weight:800;color:var(--primary);margin-bottom:10px}
 .report-summary-box p{font-size:13px;font-weight:600;color:var(--text);line-height:1.7}
 .notif-btn{position:relative}
-.notif-badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;padding:0 6px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-radius:10px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(239,68,68,.5);animation:notifPulse 1.5s ease-in-out infinite;z-index:2}
-@keyframes notifPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.notif-badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;padding:0 6px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-radius:10px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(239,68,68,.5);z-index:2}
 .notif-badge.hidden{display:none}
 .notif-dropdown{position:fixed;top:70px;left:20px;width:380px;max-width:calc(100vw - 40px);max-height:75vh;background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(15,23,42,.25);border:1px solid var(--border);z-index:9998;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.25s ease;overflow:hidden;display:flex;flex-direction:column}
 .notif-dropdown.active{opacity:1;visibility:visible;transform:translateY(0)}
@@ -270,7 +247,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .notif-date-group{padding:12px 20px;background:var(--bg);font-size:12.5px;font-weight:800;color:var(--primary);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2}
 .notif-bulk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .notif-bulk-btn{padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:700;font-family:'Cairo',sans-serif;background:var(--card);color:var(--text);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;min-height:40px}
-.notif-bulk-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
 @media (max-width:1024px){:root{--sidebar-width:220px}.nav-item{font-size:14px;padding:12px 18px}}
 @media (max-width:768px){
 .sidebar{transform:translateX(100%);width:280px;max-width:85vw;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
@@ -353,20 +329,6 @@ th,td{padding:12px 14px;font-size:13px}
       <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required autocomplete="off"></div>
       <button type="submit" class="btn-login">تسجيل الدخول</button>
     </form>
-    <div class="quick-login" style="display:none">
-      <button class="quick-admin" onclick="quickLoginAdmin()">⚡ دخول سريع كمدير</button>
-      <button class="quick-fix" onclick="fixAccounts()">🔧 إصلاح الحسابات</button>
-    </div>
-    <div class="cloud-status" id="cloudStatus">
-      <span class="cloud-dot"></span>
-      <span id="cloudStatusText">جاري الاتصال...</span>
-    </div>
-    <div class="acc-hint" style="display:none">
-      <b>🔑 الحسابات الافتراضية:</b><br>
-      👑 <b>salam.</b> / 123456789<br>
-      👔 <b>ali.</b> / 12345678<br>
-      👥 <b>muntather</b> / 123456789
-    </div>
     <p style="margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:11.5px;color:#94a3b8;">© 2026 شركة إشراق الودق</p>
   </div>
 </div>
@@ -461,7 +423,6 @@ const firebaseConfig = {
 
 let db = null;
 let firebaseReady = false;
-
 try {
   if (typeof firebase !== 'undefined' && firebase.initializeApp) {
     firebase.initializeApp(firebaseConfig);
@@ -469,19 +430,8 @@ try {
     firebaseReady = true;
     console.log('✅ Firebase متصل');
   }
-} catch (e) {
-  console.warn('⚠️ Firebase غير متصل:', e.message);
-}
+} catch (e) { console.warn('⚠️ Firebase غير متصل:', e.message); }
 
-function updateCloudStatus(status, text) {
-  const el = document.getElementById('cloudStatus');
-  const txt = document.getElementById('cloudStatusText');
-  if (!el || !txt) return;
-  el.className = 'cloud-status' + (status === 'offline' ? ' offline' : status === 'syncing' ? ' syncing' : '');
-  txt.textContent = text;
-}
-
-// ============ الثوابت ============
 const DEFAULT_ACCOUNTS = [
   { username: 'salam.', password: '123456789', name: 'سلام عبد الهادي', title: 'المدير العام', initial: 'س', role: 'admin', isAdmin: true, canManage: true, phone: '07814411918' },
   { username: 'ali.', password: '12345678', name: 'علي عبد الكريم', title: 'المدير', initial: 'ع', role: 'manager', isAdmin: true, canManage: true, phone: '07801363661' },
@@ -496,7 +446,6 @@ const DEFAULT_EMPLOYEES = [
 
 const SYNC_KEYS = ['accounts', 'employees', 'tasks', 'attendance', 'leaves', 'loans', 'deductions', 'notifications'];
 
-// ============ دوال الحفظ والمزامنة ============
 function saveLocal(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -511,27 +460,12 @@ async function syncUp(key, value) {
       data: value,
       updatedAt: new Date().toISOString()
     });
-    updateCloudStatus('online', '☁️ متزامن');
-  } catch (e) {
-    console.warn('فشل الرفع:', key, e.message);
-    updateCloudStatus('offline', '⚠️ غير متصل');
-  }
-}
-
-function refreshCurrentPage() {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
-  if (!user.name) return;
-  const active = document.querySelector('.nav-item.active');
-  const pageId = active?.dataset?.page || (user.isAdmin ? 'dashboard' : 'emp-dashboard');
-  const content = document.getElementById('pageContent');
-  if (content) content.innerHTML = renderPage(pageId, user);
-  updateNotificationBadge();
+  } catch (e) { console.warn('فشل الرفع:', key, e.message); }
 }
 
 async function syncDown() {
   if (!firebaseReady || !db) return;
   try {
-    updateCloudStatus('syncing', '🔄 جاري المزامنة...');
     const snap = await db.collection('hr_data').get();
     let changed = false;
     snap.forEach(doc => {
@@ -549,11 +483,7 @@ async function syncDown() {
       console.log('🔄 تم تحديث البيانات من السحابة');
       refreshCurrentPage();
     }
-    updateCloudStatus('online', '☁️ متزامن');
-  } catch (e) {
-    console.warn('فشل التحميل:', e.message);
-    updateCloudStatus('offline', '⚠️ غير متصل');
-  }
+  } catch (e) { console.warn('فشل التحميل:', e.message); }
 }
 
 function listenFirebase() {
@@ -572,7 +502,16 @@ function listenFirebase() {
   });
 }
 
-// ============ نسخة احتياطية ============
+function refreshCurrentPage() {
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  if (!user.name) return;
+  const active = document.querySelector('.nav-item.active');
+  const pageId = active?.dataset?.page || (user.isAdmin ? 'dashboard' : 'emp-dashboard');
+  const content = document.getElementById('pageContent');
+  if (content) content.innerHTML = renderPage(pageId, user);
+  updateNotificationBadge();
+}
+
 function exportBackup() {
   const data = {};
   SYNC_KEYS.forEach(k => { data[k] = JSON.parse(localStorage.getItem(k) || '[]'); });
@@ -589,11 +528,9 @@ function exportBackup() {
 
 function importBackup() {
   const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = '.json';
+  input.type = 'file'; input.accept = '.json';
   input.onchange = e => {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
       try {
@@ -611,7 +548,6 @@ function importBackup() {
   input.click();
 }
 
-// ============ تهيئة الحسابات ============
 function ensureAccountsExist() {
   try {
     let accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
@@ -640,24 +576,6 @@ function ensureEmployeesExist() {
   }
 }
 
-function fixAccounts() {
-  try {
-    localStorage.setItem('accounts', JSON.stringify(DEFAULT_ACCOUNTS));
-    localStorage.removeItem('user');
-    ensureEmployeesExist();
-    alert('✅ تم إصلاح الحسابات بنجاح!\n\n👑 salam. / 123456789\n👔 ali. / 12345678\n👥 muntather / 123456789');
-  } catch (e) { alert('❌ خطأ: ' + e.message); }
-}
-
-function quickLoginAdmin() {
-  ensureAccountsExist();
-  const admin = DEFAULT_ACCOUNTS[0];
-  const user = { name: admin.name, title: admin.title, initial: admin.initial, role: admin.role, isAdmin: admin.isAdmin, canManage: admin.canManage, phone: admin.phone, username: admin.username };
-  localStorage.setItem('user', JSON.stringify(user));
-  startApp();
-}
-
-// ============ القوائم ============
 const ADMIN_MENU = [
   { section: 'القائمة الرئيسية' },
   { id: 'all-notifications', icon: '🔔', label: 'كل الإشعارات' },
@@ -692,7 +610,6 @@ const EMPLOYEE_MENU = [
   { id: 'rules', icon: '📜', label: 'القوانين واللوائح' }
 ];
 
-// ============ دوال مساعدة ============
 function formatTime(time24) {
   if (!time24) return '';
   const parts = time24.split(':');
@@ -721,7 +638,6 @@ function showToast(message, type = 'success') {
   setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-// ============ تسجيل الدخول ============
 function doLogin() {
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value.trim();
@@ -729,8 +645,8 @@ function doLogin() {
   const accounts = ensureAccountsExist();
   const account = accounts.find(a => a.username.trim() === username && a.password.trim() === password);
   if (!account) {
-    const available = accounts.map(a => `• ${a.username} / ${a.password}`).join('\n');
     alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة');
+    return;
   }
   const user = { name: account.name, title: account.title, initial: account.initial, role: account.role, isAdmin: account.isAdmin, canManage: account.canManage, phone: account.phone, username: account.username };
   localStorage.setItem('user', JSON.stringify(user));
@@ -844,7 +760,6 @@ function renderPage(pageId, user) {
   }
 }
 
-// ============ الموظفين ============
 function addEmployee() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.canManage) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
@@ -879,8 +794,7 @@ function showEmployeeDetails(idx) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.canManage) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
-  const emp = emps[idx];
-  if (!emp) return;
+  const emp = emps[idx]; if (!emp) return;
   document.getElementById('detailsTitle').textContent = '👤 ' + emp.name;
   document.getElementById('detailsContent').innerHTML = `<div class="stats-grid" style="grid-template-columns:repeat(2,1fr);gap:12px;"><div class="stat-card success"><div class="stat-icon">💰</div><div class="stat-value" style="font-size:18px;">${Number(emp.salary).toLocaleString()}<small> د.ع</small></div><div class="stat-label">الراتب</div></div><div class="stat-card warning"><div class="stat-icon">🕐</div><div class="stat-value" style="font-size:13px;">${emp.time}</div><div class="stat-label">الدوام</div></div><div class="stat-card purple"><div class="stat-icon">📅</div><div class="stat-value" style="font-size:16px;">${emp.offDay}</div><div class="stat-label">العطلة</div></div><div class="stat-card"><div class="stat-icon">📱</div><div class="stat-value" style="font-size:14px;">${emp.phone}</div><div class="stat-label">الهاتف</div></div></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('employeeDetailsModal')">إغلاق</button><button class="btn btn-primary" onclick="openEditEmployee(${idx})">✏️ تعديل</button><button class="btn" style="background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;" onclick="deleteEmployee(${idx})">🗑️ حذف</button></div>`;
   openModal('employeeDetailsModal');
@@ -890,8 +804,7 @@ function openEditEmployee(idx) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.canManage) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
-  const emp = emps[idx];
-  if (!emp) return;
+  const emp = emps[idx]; if (!emp) return;
   document.getElementById('editIndex').value = idx;
   document.getElementById('editName').value = emp.name || '';
   document.getElementById('editPhone').value = emp.phone || '';
@@ -929,8 +842,7 @@ function deleteEmployee(idx) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.canManage) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
-  const emp = emps[idx];
-  if (!emp) return;
+  const emp = emps[idx]; if (!emp) return;
   if (!confirm(`⚠️ هل تريد حذف "${emp.name}"؟`)) return;
   emps.splice(idx, 1);
   saveLocal('employees', emps);
@@ -939,7 +851,6 @@ function deleteEmployee(idx) {
   setTimeout(() => navigateTo('employees'), 500);
 }
 
-// ============ التاسكات ============
 function loadEmployeesCheckboxes(containerId, selected = []) {
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
   const container = document.getElementById(containerId);
@@ -987,8 +898,7 @@ function addTask() {
 function openEditTask(idx) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-  const task = tasks[idx];
-  if (!task) return;
+  const task = tasks[idx]; if (!task) return;
   if (!user.isAdmin && task.createdBy !== user.name) { showToast('⛔ ما تقدر تعدل', 'error'); return; }
   document.getElementById('editTaskIndex').value = idx;
   document.getElementById('editTaskCustomer').value = task.customer;
@@ -1005,8 +915,7 @@ function saveTaskEdit() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const idx = document.getElementById('editTaskIndex').value;
   const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-  const task = tasks[idx];
-  if (!task) return;
+  const task = tasks[idx]; if (!task) return;
   if (!user.isAdmin && task.createdBy !== user.name) { showToast('⛔ ما تقدر تعدل', 'error'); return; }
   const employees = getSelectedEmployees('editTaskEmployeesList');
   if (employees.length === 0) { showToast('⚠️ اختر موظف', 'error'); return; }
@@ -1027,8 +936,7 @@ function saveTaskEdit() {
 function deleteTask(idx) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-  const task = tasks[idx];
-  if (!task) return;
+  const task = tasks[idx]; if (!task) return;
   if (!user.isAdmin && task.createdBy !== user.name) { showToast('⛔ ما تقدر تحذف', 'error'); return; }
   if (!confirm(`⚠️ هل تريد حذف تاسك "${task.customer}"؟`)) return;
   tasks.splice(idx, 1);
@@ -1040,8 +948,7 @@ function cancelTaskByCustomer(idx) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.isAdmin) { showToast('⛔ الإدارة فقط', 'error'); return; }
   const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-  const task = tasks[idx];
-  if (!task) return;
+  const task = tasks[idx]; if (!task) return;
   if (!confirm(`🚫 هل تريد إلغاء تاسك "${task.customer}"؟`)) return;
   task.status = 'cancelled';
   task.cancelledAt = new Date().toISOString();
@@ -1060,8 +967,7 @@ function cancelTaskByCustomer(idx) {
 function changeTaskStatus(idx, status) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-  const task = tasks[idx];
-  if (!task) return;
+  const task = tasks[idx]; if (!task) return;
   if (task.status === 'cancelled' && !user.isAdmin) { showToast('⛔ التاسك ملغى', 'error'); return; }
   task.status = status;
   task.updatedAt = new Date().toISOString();
@@ -1073,7 +979,6 @@ function changeTaskStatus(idx, status) {
   setTimeout(() => navigateTo(user.isAdmin ? 'tasks' : 'emp-tasks'), 300);
 }
 
-// ============ كلمة المرور ============
 function changePassword() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.username) { showToast('⚠️ غير مسجل', 'error'); return; }
@@ -1094,7 +999,6 @@ function changePassword() {
   ['currentPassword','newPassword','confirmPassword'].forEach(id => document.getElementById(id).value = '');
 }
 
-// ============ الصورة الشخصية ============
 let pendingPhoto = null;
 function openChangePhoto() {
   pendingPhoto = null;
@@ -1112,8 +1016,7 @@ function pickPhotoFromCamera() { document.getElementById('photoCameraInput').cli
 document.getElementById('photoFileInput').addEventListener('change', handlePhotoSelect);
 document.getElementById('photoCameraInput').addEventListener('change', handlePhotoSelect);
 function handlePhotoSelect(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = function(ev) {
     const img = new Image();
@@ -1149,7 +1052,6 @@ function savePhoto() {
 }
 function cancelPhoto() { pendingPhoto = null; document.getElementById('photoActions').style.display = 'none'; closeModal('changePhotoModal'); }
 
-// ============ الإجازات والسلف ============
 function submitLeave() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const type = document.getElementById('leaveType').value;
@@ -1235,7 +1137,6 @@ function rejectLoan(idx) {
   navigateTo('loans');
 }
 
-// ============ الحسابات ============
 function addAccount() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.isAdmin) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
@@ -1260,8 +1161,7 @@ function deleteAccount(idx) {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.isAdmin) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
   const accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
-  const acc = accounts[idx];
-  if (!acc) return;
+  const acc = accounts[idx]; if (!acc) return;
   if (acc.username === 'salam.' || acc.username === 'ali.' || acc.username === 'muntather') { showToast('⛔ لا يمكن حذف حساب الإدارة', 'error'); return; }
   if (!confirm(`⚠️ هل تريد حذف "${acc.name}"؟`)) return;
   accounts.splice(idx, 1);
@@ -1271,12 +1171,11 @@ function deleteAccount(idx) {
 }
 function viewAccount(idx) {
   const accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
-  const acc = accounts[idx];
-  if (!acc) return;
+  const acc = accounts[idx]; if (!acc) return;
   alert(`👤 ${acc.name}\n🆔 ${acc.username}\n🔒 ${acc.password}\n📱 ${acc.phone}\n🎭 ${acc.title}`);
 }
 
-// ============ السيلفي (بصمة بأي وقت) ============
+// ============ السيلفي مع الموقع ============
 let selfieStream = null;
 let selfieData = null;
 let selfieGPS = null;
@@ -1291,14 +1190,26 @@ async function startSelfieFlow() {
   document.getElementById('captureBtn').style.display = 'inline-flex';
   document.getElementById('confirmBtn').style.display = 'none';
   document.getElementById('selfieVideo').style.display = 'block';
+  const loc = document.getElementById('selfieLocation');
+  if (loc) { loc.textContent = 'جاري التحديد...'; loc.style.color = 'var(--primary-light)'; }
+
   try {
     selfieStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 480, height: 360 } });
     document.getElementById('selfieVideo').srcObject = selfieStream;
   } catch (err) { showToast('⚠️ لا يمكن الوصول للكاميرا', 'error'); closeModal('selfieModal'); return; }
+
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(
-      pos => { selfieGPS = { lat: pos.coords.latitude, lng: pos.coords.longitude }; const loc = document.getElementById('selfieLocation'); if (loc) { loc.textContent = '✅ تم التحديد'; loc.style.color = 'var(--success)'; } },
-      () => { const loc = document.getElementById('selfieLocation'); if (loc) { loc.textContent = '⚠️ لم يتم التحديد'; loc.style.color = 'var(--danger)'; } }
+      pos => {
+        selfieGPS = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
+        const loc = document.getElementById('selfieLocation');
+        if (loc) { loc.textContent = '✅ تم التحديد'; loc.style.color = 'var(--success)'; }
+      },
+      () => {
+        const loc = document.getElementById('selfieLocation');
+        if (loc) { loc.textContent = '⚠️ لم يتم التحديد'; loc.style.color = 'var(--danger)'; }
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
   }
   const now = new Date();
@@ -1328,14 +1239,28 @@ function confirmSelfie() {
   const now = new Date();
   const records = JSON.parse(localStorage.getItem('attendance') || '[]');
   records.push({
-    name: user.name, role: user.role, time: now.toISOString(),
+    name: user.name,
+    role: user.role,
+    time: now.toISOString(),
     timeFormatted: now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
     dateFormatted: now.toLocaleDateString('ar-EG'),
-    gps: selfieGPS, photo: selfieData, type: 'حضور'
+    gps: selfieGPS,
+    photo: selfieData,
+    type: 'حضور'
   });
   saveLocal('attendance', records);
-  notifyAdmins({ title: `🕐 بصمة حضور جديدة`, body: `${user.name} (${user.title}) بصم حضور الساعة ${now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}${selfieGPS ? ' 📍' : ''}`, type: 'success', icon: '🕐', sender: user.name, action: 'attendance' });
-  notifyEmployee({ title: `✅ تم تسجيل حضورك`, body: `تم تسجيل بصمتك الساعة ${now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}`, type: 'success', icon: '✅', targetUsername: user.username, action: 'emp-attendance' });
+
+  const gpsText = selfieGPS ? `\n📍 الموقع: ${selfieGPS.lat.toFixed(5)}, ${selfieGPS.lng.toFixed(5)}` : '';
+  notifyAdmins({
+    title: `🕐 بصمة حضور جديدة`,
+    body: `${user.name} (${user.title}) بصم حضور الساعة ${now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}${gpsText}`,
+    type: 'success', icon: '🕐', sender: user.name, action: 'attendance'
+  });
+  notifyEmployee({
+    title: `✅ تم تسجيل حضورك`,
+    body: `تم تسجيل بصمتك الساعة ${now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}${gpsText}`,
+    type: 'success', icon: '✅', targetUsername: user.username, action: 'emp-attendance'
+  });
   if (selfieStream) { selfieStream.getTracks().forEach(t => t.stop()); selfieStream = null; }
   closeModal('selfieModal');
   showToast('✅ تم تسجيل حضورك');
@@ -1349,7 +1274,14 @@ function cancelSelfie() {
   showToast('❌ تم الإلغاء', 'error');
 }
 
-// ============ الخصومات ============
+function viewSelfie(time) {
+  const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+  const record = attendance.find(a => a.time === time);
+  if (!record || !record.photo) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<html dir="rtl"><head><title>صورة الحضور</title></head><body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${record.photo}" style="max-width:100%;max-height:100vh;"></body></html>`);
+}
+
 function openAddDeductionModal() {
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
   const sel = document.getElementById('dedEmployee');
@@ -1365,8 +1297,7 @@ function addDeduction() {
   const notes = document.getElementById('dedNotes').value;
   if (!empIdx || !amount || !reason) { showToast('⚠️ أكمل الحقول', 'error'); return; }
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
-  const emp = emps[empIdx];
-  if (!emp) return;
+  const emp = emps[empIdx]; if (!emp) return;
   const deductions = JSON.parse(localStorage.getItem('deductions') || '[]');
   deductions.push({ name: emp.name, amount: Number(amount), reason, notes, date: new Date().toISOString(), createdBy: user.name });
   saveLocal('deductions', deductions);
@@ -1388,7 +1319,6 @@ function deleteDeduction(idx) {
   navigateTo('deductions');
 }
 
-// ============ الإشعارات ============
 function getNotifications() { return JSON.parse(localStorage.getItem('notifications') || '[]'); }
 function saveNotifications(notifs) { saveLocal('notifications', notifs); updateNotificationBadge(); }
 function addNotification({ title, body, type = 'info', icon = '🔔', target, sender, action = null }) {
@@ -1498,7 +1428,6 @@ function formatTimeAgo(dateStr) {
   return date.toLocaleDateString('ar-EG');
 }
 
-// ============ صفحة كل الإشعارات ============
 let notifFilter = 'all';
 let notifTypeFilter = 'all';
 let notifSearchQuery = '';
@@ -1713,15 +1642,13 @@ function renderAttendance() {
   const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
   const today = new Date().toDateString();
   const todayAtt = attendance.filter(a => new Date(a.time).toDateString() === today);
-  return `<div class="fingerprint-section"><h2>🖐️ بصم حضورك الآن</h2><p>اضغط على البصمة لتسجيل الحضور</p><button class="fingerprint-btn" onclick="startSelfieFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/><path d="M12 11a3 3 0 00-3 3c0 2.5-.5 5-1.5 7"/></svg></button><p style="margin-top:25px;">⏰ <b>الدوام المفتوح:</b> 10:00 ص → 10:00 م<br><span style="font-size:12.5px;opacity:.8;">البصمة تعمل في أي وقت</span></p></div><div class="stats-grid"><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${todayAtt.length}</div><div class="stat-label">الحاضرين اليوم</div></div><div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${attendance.length}</div><div class="stat-label">إجمالي البصمات</div></div></div><div class="table-container"><div class="table-header"><h3>📋 سجل الحضور</h3><span>${attendance.length} بصمة</span></div><div class="table-wrapper"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الوقت</th><th>الموقع</th><th>الصورة</th></tr></thead><tbody>${attendance.slice().reverse().map(a => `<tr><td><div class="emp-name"><div class="emp-avatar" style="background:linear-gradient(135deg,#3b82f6,#3b82f6dd);">${a.name?.charAt(0)||'م'}</div>${a.name}</div></td><td>${a.dateFormatted}</td><td><span class="badge primary">🕐 ${a.timeFormatted}</span></td><td>${a.gps ? `<span class="badge success">📍 تم التحديد</span>` : `<span class="badge warning">⚠️ غير محدد</span>`}</td><td>${a.photo ? `<img src="${a.photo}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;cursor:pointer;" onclick="viewSelfie('${a.time}')">` : '—'}</td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-light);">لا يوجد سجلات</td></tr>'}</tbody></table></div></div>`;
-}
-
-function viewSelfie(time) {
-  const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
-  const record = attendance.find(a => a.time === time);
-  if (!record || !record.photo) return;
-  const w = window.open('', '_blank');
-  w.document.write(`<html dir="rtl"><head><title>صورة الحضور</title></head><body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${record.photo}" style="max-width:100%;max-height:100vh;"></body></html>`);
+  return `<div class="fingerprint-section"><h2>🖐️ بصم حضورك الآن</h2><p>اضغط على البصمة لتسجيل الحضور</p><button class="fingerprint-btn" onclick="startSelfieFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/><path d="M12 11a3 3 0 00-3 3c0 2.5-.5 5-1.5 7"/></svg></button><p style="margin-top:25px;">⏰ <b>الدوام المفتوح:</b> 10:00 ص → 10:00 م<br><span style="font-size:12.5px;opacity:.8;">البصمة تعمل في أي وقت</span></p></div><div class="stats-grid"><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${todayAtt.length}</div><div class="stat-label">الحاضرين اليوم</div></div><div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${attendance.length}</div><div class="stat-label">إجمالي البصمات</div></div></div><div class="table-container"><div class="table-header"><h3>📋 سجل الحضور</h3><span>${attendance.length} بصمة</span></div><div class="table-wrapper"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الوقت</th><th>الموقع</th><th>الصورة</th></tr></thead><tbody>${attendance.slice().reverse().map(a => {
+    const mapUrl = a.gps ? `https://www.google.com/maps?q=${a.gps.lat},${a.gps.lng}` : null;
+    const locationCell = a.gps
+      ? `<a href="${mapUrl}" target="_blank" class="badge success" style="text-decoration:none;">📍 فتح الخريطة</a>`
+      : `<span class="badge warning">⚠️ غير محدد</span>`;
+    return `<tr><td><div class="emp-name"><div class="emp-avatar" style="background:linear-gradient(135deg,#3b82f6,#3b82f6dd);">${a.name?.charAt(0)||'م'}</div>${a.name}</div></td><td>${a.dateFormatted}</td><td><span class="badge primary">🕐 ${a.timeFormatted}</span></td><td>${locationCell}</td><td>${a.photo ? `<img src="${a.photo}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;cursor:pointer;" onclick="viewSelfie('${a.time}')">` : '—'}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-light);">لا يوجد سجلات</td></tr>'}</tbody></table></div></div>`;
 }
 
 function renderSalaries(user) {
@@ -1832,7 +1759,13 @@ function renderMyAttendance(user) {
   const attendance = JSON.parse(localStorage.getItem('attendance') || '[]').filter(a => a.name === user.name);
   const today = new Date().toDateString();
   const todayAtt = attendance.filter(a => new Date(a.time).toDateString() === today).length;
-  return `<div class="fingerprint-section"><h2>🖐️ بصم حضورك</h2><p>اضغط للبصم</p><button class="fingerprint-btn" onclick="startSelfieFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg></button><p style="margin-top:25px;">⏰ <b>الدوام المفتوح:</b> 10:00 ص → 10:00 م<br><span style="font-size:12.5px;opacity:.8;">البصمة تعمل في أي وقت</span></p></div><div class="stats-grid"><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${todayAtt}</div><div class="stat-label">بصمات اليوم</div></div><div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${attendance.length}</div><div class="stat-label">إجمالي بصماتي</div></div></div><div class="table-container"><div class="table-header"><h3>📋 سجل بصماتي</h3></div><div class="table-wrapper"><table><thead><tr><th>التاريخ</th><th>الوقت</th><th>الموقع</th><th>الصورة</th></tr></thead><tbody>${attendance.slice().reverse().map(a => `<tr><td>${a.dateFormatted}</td><td><span class="badge primary">🕐 ${a.timeFormatted}</span></td><td>${a.gps ? `<span class="badge success">📍 تم التحديد</span>` : `<span class="badge warning">⚠️ غير محدد</span>`}</td><td>${a.photo ? `<img src="${a.photo}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;cursor:pointer;" onclick="viewSelfie('${a.time}')">` : '—'}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;padding:40px;color:var(--text-light);">لا يوجد سجلات</td></tr>'}</tbody></table></div></div>`;
+  return `<div class="fingerprint-section"><h2>🖐️ بصم حضورك</h2><p>اضغط للبصم</p><button class="fingerprint-btn" onclick="startSelfieFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg></button><p style="margin-top:25px;">⏰ <b>الدوام المفتوح:</b> 10:00 ص → 10:00 م<br><span style="font-size:12.5px;opacity:.8;">البصمة تعمل في أي وقت</span></p></div><div class="stats-grid"><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${todayAtt}</div><div class="stat-label">بصمات اليوم</div></div><div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${attendance.length}</div><div class="stat-label">إجمالي بصماتي</div></div></div><div class="table-container"><div class="table-header"><h3>📋 سجل بصماتي</h3></div><div class="table-wrapper"><table><thead><tr><th>التاريخ</th><th>الوقت</th><th>الموقع</th><th>الصورة</th></tr></thead><tbody>${attendance.slice().reverse().map(a => {
+    const mapUrl = a.gps ? `https://www.google.com/maps?q=${a.gps.lat},${a.gps.lng}` : null;
+    const locationCell = a.gps
+      ? `<a href="${mapUrl}" target="_blank" class="badge success" style="text-decoration:none;">📍 فتح الخريطة</a>`
+      : `<span class="badge warning">⚠️ غير محدد</span>`;
+    return `<tr><td>${a.dateFormatted}</td><td><span class="badge primary">🕐 ${a.timeFormatted}</span></td><td>${locationCell}</td><td>${a.photo ? `<img src="${a.photo}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;cursor:pointer;" onclick="viewSelfie('${a.time}')">` : '—'}</td></tr>`;
+  }).join('') || '<tr><td colspan="4" style="text-align:center;padding:40px;color:var(--text-light);">لا يوجد سجلات</td></tr>'}</tbody></table></div></div>`;
 }
 
 function renderMyLeaves(user) {
@@ -2003,7 +1936,6 @@ function exportEmpReportPDF(weekOffset) {
   showToast('✅ تم تصدير تقريرك');
 }
 
-// ============ التشغيل ============
 window.addEventListener('DOMContentLoaded', () => {
   ensureAccountsExist();
   ensureEmployeesExist();
@@ -2011,7 +1943,6 @@ window.addEventListener('DOMContentLoaded', () => {
     const user = JSON.parse(localStorage.getItem('user'));
     if (user.name) startApp();
   }
-
   if (firebaseReady) {
     syncDown().then(() => {
       listenFirebase();
@@ -2019,9 +1950,6 @@ window.addEventListener('DOMContentLoaded', () => {
       if (user.name) refreshCurrentPage();
     });
     setInterval(syncDown, 10000);
-    updateCloudStatus('online', '☁️ متزامن');
-  } else {
-    updateCloudStatus('offline', '⚠️ محلي فقط');
   }
 });
 setInterval(updateNotificationBadge, 30000);
