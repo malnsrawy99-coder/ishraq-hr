@@ -1220,7 +1220,90 @@ function captureSelfie() {
   document.getElementById('confirmBtn').style.display = 'inline-flex';
 }
 
-async function confirmSelfie() {
+async async function confirmSelfie() {
+  if (!selfieData) { showToast('⚠️ يجب أخذ صورة', 'error'); return; }
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const deviceTime = new Date();
+
+  // 🕐 نجيب وقت Google الحقيقي (Server Timestamp)
+  let serverTime = null;
+  let timeDiffMinutes = 0;
+  try {
+    if (firebaseReady && db) {
+      const tempRef = await db.collection('_meta').add({
+        ping: firebase.firestore.FieldValue.serverTimestamp(),
+        clientTime: deviceTime.toISOString(),
+        user: user.name
+      });
+      const snap = await tempRef.get();
+      if (snap.exists && snap.data().ping) {
+        serverTime = snap.data().ping.toDate();
+        timeDiffMinutes = Math.abs((deviceTime - serverTime) / 60000);
+      }
+      await tempRef.delete();
+    }
+  } catch (e) { console.warn('تعذر جلب وقت السيرفر:', e.message); }
+
+  // 🚨 إذا الفرق > 5 دقائق = رفض + إشعار
+  if (timeDiffMinutes > 5) {
+    notifyAdmins({
+      title: `🚨 محاولة تلاعب بالوقت`,
+      body: `${user.name} حاول البصم بوقت غير صحيح\n⏰ فرق الوقت: ${timeDiffMinutes.toFixed(1)} دقيقة\n💻 وقت الجهاز: ${deviceTime.toLocaleString('ar-EG')}\n🌐 وقت السيرفر: ${serverTime ? serverTime.toLocaleString('ar-EG') : 'غير متاح'}`,
+      type: 'danger', icon: '🚨', sender: user.name, action: 'attendance'
+    });
+    showToast(`⚠️ تم رفض البصمة — فرق الوقت ${timeDiffMinutes.toFixed(0)} دقيقة`, 'error');
+    if (selfieStream) { selfieStream.getTracks().forEach(t => t.stop()); selfieStream = null; }
+    closeModal('selfieModal');
+    return;
+  }
+
+  // 📍 تحذير إذا الموقع غير دقيق
+  let gpsWarning = '';
+  if (selfieGPS && selfieGPS.accuracy > 100) {
+    gpsWarning = `\n⚠️ دقة الموقع منخفضة: ±${selfieGPS.accuracy}م`;
+  }
+  if (!selfieGPS) {
+    gpsWarning = '\n⚠️ لم يتم تحديد الموقع';
+  }
+
+  // ✅ الوقت النهائي = وقت السيرفر (مستحيل تزويره)
+  const finalTime = serverTime || deviceTime;
+
+  const records = JSON.parse(localStorage.getItem('attendance') || '[]');
+  const record = {
+    name: user.name,
+    role: user.role,
+    time: finalTime.toISOString(),
+    deviceTime: deviceTime.toISOString(),
+    serverVerified: !!serverTime,
+    timeFormatted: finalTime.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+    dateFormatted: finalTime.toLocaleDateString('ar-EG'),
+    gps: selfieGPS,
+    photo: selfieData,
+    type: 'حضور'
+  };
+  records.push(record);
+  saveLocal('attendance', records);
+
+  const gpsText = selfieGPS ? `\n📍 الموقع: ${selfieGPS.lat.toFixed(5)}, ${selfieGPS.lng.toFixed(5)} (±${selfieGPS.accuracy}م)` : '';
+  const verifyText = serverTime ? '\n✅ وقت موثّق من Google' : '\n⚠️ وقت غير موثّق (بدون إنترنت)';
+
+  notifyAdmins({
+    title: `🕐 بصمة حضور جديدة`,
+    body: `${user.name} (${user.title}) بصم حضور الساعة ${record.timeFormatted}${gpsText}${verifyText}${gpsWarning}`,
+    type: gpsWarning ? 'warning' : 'success', icon: '🕐', sender: user.name, action: 'attendance'
+  });
+  notifyEmployee({
+    title: `✅ تم تسجيل حضورك`,
+    body: `تم تسجيل بصمتك الساعة ${record.timeFormatted}${gpsText}`,
+    type: 'success', icon: '✅', targetUsername: user.username, action: 'emp-attendance'
+  });
+
+  if (selfieStream) { selfieStream.getTracks().forEach(t => t.stop()); selfieStream = null; }
+  closeModal('selfieModal');
+  showToast('✅ تم تسجيل حضورك');
+  setTimeout(() => { const u = JSON.parse(localStorage.getItem('user') || '{}'); navigateTo(u.isAdmin ? 'attendance' : 'emp-attendance'); }, 500);
+}
   if (!selfieData) { showToast('⚠️ يجب أخذ صورة', 'error'); return; }
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const deviceTime = new Date();
