@@ -83,12 +83,10 @@ table{width:100%;border-collapse:collapse;min-width:550px}
 thead{background:linear-gradient(135deg,rgba(30,58,138,.05),rgba(59,130,246,.05))}
 th{padding:14px 16px;text-align:right;font-size:13px;font-weight:800;color:var(--primary);border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:14px 16px;font-size:14px;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
-tbody tr{transition:.2s}
 tbody tr:hover{background:rgba(59,130,246,.03)}
 .emp-name{display:flex;align-items:center;gap:12px;font-weight:700}
 .emp-avatar{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px;flex-shrink:0;overflow:hidden}
 .btn{padding:12px 20px;border:none;border-radius:12px;font-size:14.5px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px;min-height:46px;white-space:nowrap;user-select:none}
-.btn:active{transform:scale(.97)}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;box-shadow:0 6px 15px rgba(30,58,138,.3)}
 .btn-outline{background:var(--bg);color:var(--text);border:2px solid var(--border)}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -152,8 +150,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .task-status.inprogress{background:rgba(245,158,11,.1);color:var(--gold)}
 .task-status.completed{background:rgba(16,185,129,.1);color:var(--success)}
 .task-status.cancelled{background:rgba(100,116,139,.1);color:#64748b}
-.task-card.cancelled{opacity:0.6}
-.task-card.cancelled::before{background:#64748b}
 .task-actions{display:flex;gap:8px}
 .checkbox-group{display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:var(--bg);border-radius:12px;max-height:200px;overflow-y:auto}
 .checkbox-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-radius:10px;border:2px solid var(--border);cursor:pointer;font-size:13px;font-weight:700;transition:.2s}
@@ -163,7 +159,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .report-card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid rgba(226,232,240,.5);margin-bottom:20px}
 .report-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:2px solid var(--border)}
 .report-header h2{font-size:18px;font-weight:800;color:var(--primary)}
-.report-header p{font-size:13px;color:var(--text-light);font-weight:600;margin-top:4px}
 .report-actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn-pdf{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;box-shadow:0 6px 15px rgba(220,38,38,.3)}
 .btn-print{background:linear-gradient(135deg,#059669,#047857);color:#fff;box-shadow:0 6px 15px rgba(5,150,105,.3)}
@@ -181,7 +176,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .week-selector select{padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-weight:700;font-family:'Cairo',sans-serif;background:#fff;cursor:pointer}
 .report-summary-box{background:linear-gradient(135deg,rgba(30,58,138,.08),rgba(59,130,246,.05));border:2px dashed rgba(59,130,246,.3);border-radius:14px;padding:18px;margin-bottom:16px}
 .report-summary-box h4{font-size:14px;font-weight:800;color:var(--primary);margin-bottom:10px}
-.report-summary-box p{font-size:13px;font-weight:600;color:var(--text);line-height:1.7}
 .notif-btn{position:relative}
 .notif-badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;padding:0 6px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-radius:10px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(239,68,68,.5);z-index:2}
 .notif-badge.hidden{display:none}
@@ -223,15 +217,10 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .notif-tab:not(.active) .notif-tab-count{background:var(--bg);color:var(--text-light)}
 .notif-page-list{background:var(--card);border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid rgba(226,232,240,.5);overflow:hidden}
 .notif-page-item{padding:18px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--border);transition:.2s;position:relative;cursor:pointer}
-.notif-page-item:last-child{border-bottom:none}
 .notif-page-item:hover{background:var(--bg)}
 .notif-page-item.unread{background:rgba(59,130,246,.05)}
 .notif-page-item.unread::before{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--primary-light)}
 .notif-page-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:var(--bg)}
-.notif-page-item.success .notif-page-icon{background:rgba(16,185,129,.12);color:var(--success)}
-.notif-page-item.warning .notif-page-icon{background:rgba(245,158,11,.12);color:var(--gold)}
-.notif-page-item.danger .notif-page-icon{background:rgba(239,68,68,.12);color:var(--danger)}
-.notif-page-item.info .notif-page-icon{background:rgba(59,130,246,.12);color:var(--primary-light)}
 .notif-page-content{flex:1;min-width:0}
 .notif-page-title{font-size:14.5px;font-weight:800;color:var(--text);margin-bottom:5px;line-height:1.4}
 .notif-page-body{font-size:13px;color:var(--text-light);font-weight:600;line-height:1.6;margin-bottom:8px;white-space:pre-line}
@@ -239,7 +228,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .notif-page-actions{display:flex;gap:6px;flex-shrink:0}
 .notif-page-action{width:36px;height:36px;border-radius:10px;border:none;background:var(--bg);color:var(--text-light);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:.2s}
 .notif-page-action:hover{background:var(--primary-light);color:#fff}
-.notif-page-action.delete:hover{background:var(--danger);color:#fff}
 .notif-page-empty{padding:70px 20px;text-align:center}
 .notif-page-empty-icon{font-size:70px;margin-bottom:16px;opacity:.4}
 .notif-page-empty-title{font-size:17px;font-weight:800;color:var(--text);margin-bottom:8px}
@@ -255,7 +243,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .main-content{margin-right:0}
 .header{padding:12px 16px;gap:10px}
 .header-title h1{font-size:16px}
-.header-title p{font-size:11.5px}
 .user-details{display:none}
 .user-info{padding:4px}
 .user-avatar{width:38px;height:38px;font-size:14px}
@@ -266,9 +253,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .stat-icon{width:44px;height:44px;font-size:20px;margin-bottom:10px}
 .stat-value{font-size:20px}
 .stat-label{font-size:11.5px}
-.table-container{border-radius:16px}
-.table-header{padding:15px 16px}
-.table-header h3{font-size:15px}
 table{min-width:500px;font-size:13px}
 th,td{padding:12px 14px;font-size:13px}
 .btn{padding:11px 18px;font-size:13.5px;min-height:44px}
@@ -306,7 +290,6 @@ th,td{padding:12px 14px;font-size:13px}
 </head>
 <body>
 
-<!-- ============ شاشة تسجيل الدخول ============ -->
 <div class="login-screen" id="loginScreen">
   <div class="login-container">
     <div class="login-logo">
@@ -458,7 +441,7 @@ async function syncUp(key, value) {
   try {
     await db.collection('hr_data').doc(key).set({
       data: value,
-      updatedAt: new Date().toISOString()
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
   } catch (e) { console.warn('فشل الرفع:', key, e.message); }
 }
@@ -1175,7 +1158,7 @@ function viewAccount(idx) {
   alert(`👤 ${acc.name}\n🆔 ${acc.username}\n🔒 ${acc.password}\n📱 ${acc.phone}\n🎭 ${acc.title}`);
 }
 
-// ============ السيلفي مع الموقع ============
+// ============ السيلفي مع الموقع والحماية ============
 let selfieStream = null;
 let selfieData = null;
 let selfieGPS = null;
@@ -1201,9 +1184,13 @@ async function startSelfieFlow() {
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(
       pos => {
-        selfieGPS = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
+        selfieGPS = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy) };
         const loc = document.getElementById('selfieLocation');
-        if (loc) { loc.textContent = '✅ تم التحديد'; loc.style.color = 'var(--success)'; }
+        if (loc) {
+          const acc = Math.round(pos.coords.accuracy);
+          loc.textContent = `✅ تم التحديد (دقة ±${acc}م)`;
+          loc.style.color = acc > 100 ? 'var(--gold)' : 'var(--success)';
+        }
       },
       () => {
         const loc = document.getElementById('selfieLocation');
@@ -1233,34 +1220,73 @@ function captureSelfie() {
   document.getElementById('confirmBtn').style.display = 'inline-flex';
 }
 
-function confirmSelfie() {
+async function confirmSelfie() {
   if (!selfieData) { showToast('⚠️ يجب أخذ صورة', 'error'); return; }
   const user = JSON.parse(localStorage.getItem('user') || '{}');
-  const now = new Date();
+  const deviceTime = new Date();
+  let serverTime = null;
+  let timeDiffMinutes = 0;
+  try {
+    if (firebaseReady && db) {
+      await db.collection('_meta').doc('serverTime').set({
+        ping: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      const snap = await db.collection('_meta').doc('serverTime').get();
+      if (snap.exists && snap.data().ping) {
+        serverTime = snap.data().ping.toDate();
+        timeDiffMinutes = Math.abs((deviceTime - serverTime) / 60000);
+      }
+    }
+  } catch (e) { console.warn('تعذر جلب وقت السيرفر:', e.message); }
+
+  if (timeDiffMinutes > 5) {
+    notifyAdmins({
+      title: `🚨 محاولة تلاعب بالوقت`,
+      body: `${user.name} حاول البصم بوقت غير صحيح\n⏰ فرق الوقت: ${timeDiffMinutes.toFixed(1)} دقيقة\n💻 وقت الجهاز: ${deviceTime.toLocaleString('ar-EG')}\n🌐 وقت السيرفر: ${serverTime ? serverTime.toLocaleString('ar-EG') : 'غير متاح'}`,
+      type: 'danger', icon: '🚨', sender: user.name, action: 'attendance'
+    });
+    showToast(`⚠️ تم رفض البصمة — فرق الوقت ${timeDiffMinutes.toFixed(0)} دقيقة`, 'error');
+    if (selfieStream) { selfieStream.getTracks().forEach(t => t.stop()); selfieStream = null; }
+    closeModal('selfieModal');
+    return;
+  }
+
+  let gpsWarning = '';
+  if (selfieGPS && selfieGPS.accuracy > 100) {
+    gpsWarning = `\n⚠️ دقة الموقع منخفضة: ±${selfieGPS.accuracy}م (قد يكون مزور)`;
+  }
+  if (!selfieGPS) {
+    gpsWarning = '\n⚠️ لم يتم تحديد الموقع';
+  }
+
   const records = JSON.parse(localStorage.getItem('attendance') || '[]');
-  records.push({
+  const record = {
     name: user.name,
     role: user.role,
-    time: now.toISOString(),
-    timeFormatted: now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
-    dateFormatted: now.toLocaleDateString('ar-EG'),
+    time: (serverTime || deviceTime).toISOString(),
+    deviceTime: deviceTime.toISOString(),
+    timeFormatted: (serverTime || deviceTime).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+    dateFormatted: (serverTime || deviceTime).toLocaleDateString('ar-EG'),
     gps: selfieGPS,
     photo: selfieData,
-    type: 'حضور'
-  });
+    type: 'حضور',
+    verified: true
+  };
+  records.push(record);
   saveLocal('attendance', records);
 
-  const gpsText = selfieGPS ? `\n📍 الموقع: ${selfieGPS.lat.toFixed(5)}, ${selfieGPS.lng.toFixed(5)}` : '';
+  const gpsText = selfieGPS ? `\n📍 الموقع: ${selfieGPS.lat.toFixed(5)}, ${selfieGPS.lng.toFixed(5)} (±${selfieGPS.accuracy}م)` : '';
   notifyAdmins({
     title: `🕐 بصمة حضور جديدة`,
-    body: `${user.name} (${user.title}) بصم حضور الساعة ${now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}${gpsText}`,
-    type: 'success', icon: '🕐', sender: user.name, action: 'attendance'
+    body: `${user.name} (${user.title}) بصم حضور الساعة ${record.timeFormatted}${gpsText}${gpsWarning}`,
+    type: gpsWarning ? 'warning' : 'success', icon: '🕐', sender: user.name, action: 'attendance'
   });
   notifyEmployee({
     title: `✅ تم تسجيل حضورك`,
-    body: `تم تسجيل بصمتك الساعة ${now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}${gpsText}`,
+    body: `تم تسجيل بصمتك الساعة ${record.timeFormatted}${gpsText}`,
     type: 'success', icon: '✅', targetUsername: user.username, action: 'emp-attendance'
   });
+
   if (selfieStream) { selfieStream.getTracks().forEach(t => t.stop()); selfieStream = null; }
   closeModal('selfieModal');
   showToast('✅ تم تسجيل حضورك');
@@ -1272,14 +1298,6 @@ function cancelSelfie() {
   selfieData = null; selfieGPS = null;
   closeModal('selfieModal');
   showToast('❌ تم الإلغاء', 'error');
-}
-
-function viewSelfie(time) {
-  const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
-  const record = attendance.find(a => a.time === time);
-  if (!record || !record.photo) return;
-  const w = window.open('', '_blank');
-  w.document.write(`<html dir="rtl"><head><title>صورة الحضور</title></head><body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${record.photo}" style="max-width:100%;max-height:100vh;"></body></html>`);
 }
 
 function openAddDeductionModal() {
@@ -1786,7 +1804,6 @@ function renderMyLoan(user) {
   return `<div style="margin-bottom:16px;text-align:center;"><button class="btn btn-primary" onclick="openModal('addLoanModal')" style="justify-content:center;">➕ طلب سلفة جديد</button></div><div class="stats-grid"><div class="stat-card"><div class="stat-icon">💵</div><div class="stat-value">${loans.length}</div><div class="stat-label">إجمالي طلباتي</div></div><div class="stat-card warning"><div class="stat-icon">⏳</div><div class="stat-value">${pending}</div><div class="stat-label">معلقة</div></div><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${approved}</div><div class="stat-label">موافق</div></div><div class="stat-card purple"><div class="stat-icon">💰</div><div class="stat-value">${totalApproved.toLocaleString()}<small> د.ع</small></div><div class="stat-label">الإجمالي</div></div></div><div class="table-container"><div class="table-header"><h3>💵 سلفتي</h3></div><div class="table-wrapper"><table><thead><tr><th>المبلغ</th><th>الأقساط</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>${loans.slice().reverse().map(l => { const s = statusMap[l.status] || statusMap.pending; return `<tr><td><span class="money">${Number(l.amount).toLocaleString()} د.ع</span></td><td>${l.installments} قسط</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;">${l.reason}</td><td><span class="badge ${s.class}">${s.label}</span></td></tr>`; }).join('') || '<tr><td colspan="4" style="text-align:center;padding:40px;color:var(--text-light);">لا يوجد طلبات</td></tr>'}</tbody></table></div></div>`;
 }
 
-// ============ التقارير ============
 function getWeekRange(offsetWeeks = 0) {
   const now = new Date();
   const day = now.getDay();
@@ -1935,6 +1952,14 @@ function exportEmpReportPDF(weekOffset) {
   doc.save(`my-report-${start.toISOString().slice(0, 10)}.pdf`);
   showToast('✅ تم تصدير تقريرك');
 }
+
+// 🛡️ حماية ضد فتح أدوات المطور
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if (e.key === 'F12') e.preventDefault();
+  if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) e.preventDefault();
+  if (e.ctrlKey && e.key === 'U') e.preventDefault();
+});
 
 window.addEventListener('DOMContentLoaded', () => {
   ensureAccountsExist();
