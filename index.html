@@ -365,8 +365,6 @@ th,td{padding:12px 14px;font-size:13px}
   </div>
   <div class="notif-list" id="notifList"></div>
 </div>
-
-<!-- ============ النوافذ المنبثقة ============ -->
 <div class="modal-overlay" id="addEmployeeModal"><div class="modal"><div class="modal-header"><h2>➕ إضافة موظف جديد</h2><button class="modal-close" onclick="closeModal('addEmployeeModal')">✕</button></div><div class="modal-body"><form onsubmit="event.preventDefault(); addEmployee();"><div class="form-group"><label>الاسم الكامل <span>*</span></label><input type="text" id="empName" placeholder="أحمد محمد علي" required></div><div class="form-group"><label>رقم الهاتف <span>*</span></label><input type="tel" id="empPhone" placeholder="0770 123 4567" required></div><div class="form-group"><label>الراتب الأسبوعي (دينار) <span>*</span></label><input type="number" id="empSalary" placeholder="350000" required min="0"></div><div class="form-group"><label>وقت الدوام <span>*</span></label><div class="time-grid"><div><small class="time-label">🕐 وقت الدخول</small><input type="time" id="empTimeIn" value="10:00" required></div><div><small class="time-label">🕕 وقت الخروج</small><input type="time" id="empTimeOut" value="22:00" required></div></div></div><div class="form-group"><label>يوم العطلة الأسبوعية</label><select id="empOffDay"><option>الجمعة</option><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select></div><div class="form-group"><label>الدور <span>*</span></label><select id="empRole" required><option value="employee">👤 موظف</option><option value="hr">👥 HR</option><option value="manager">👔 مدير</option><option value="admin">👑 مدير عام</option></select></div><div class="form-group" style="background:linear-gradient(135deg,rgba(59,130,246,.05),rgba(30,58,138,.03));padding:14px;border-radius:12px;border:1px dashed rgba(59,130,246,.3);margin-top:8px;"><label style="color:var(--primary);font-size:13.5px;margin-bottom:12px;">🔐 حساب الدخول (للنظام)</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><small class="time-label" style="font-size:11.5px;color:var(--text-light);font-weight:700;display:block;margin-bottom:4px;">🆔 اسم المستخدم *</small><input type="text" id="empUsername" placeholder="ahmed.m" required autocomplete="off"></div><div><small class="time-label" style="font-size:11.5px;color:var(--text-light);font-weight:700;display:block;margin-bottom:4px;">🔒 كلمة المرور *</small><input type="text" id="empPassword" placeholder="123456" required autocomplete="off"></div></div></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal('addEmployeeModal')">❌ إلغاء</button><button type="submit" class="btn btn-primary">✅ إضافة</button></div></form></div></div></div>
 
 <div class="modal-overlay" id="editEmployeeModal"><div class="modal"><div class="modal-header"><h2>✏️ تعديل الموظف</h2><button class="modal-close" onclick="closeModal('editEmployeeModal')">✕</button></div><div class="modal-body"><form onsubmit="event.preventDefault(); saveEmployeeEdit();"><input type="hidden" id="editIndex"><div class="form-group"><label>الاسم الكامل <span>*</span></label><input type="text" id="editName" required></div><div class="form-group"><label>رقم الهاتف <span>*</span></label><input type="tel" id="editPhone" required></div><div class="form-group"><label>الراتب الأسبوعي <span>*</span></label><input type="number" id="editSalary" required min="0"></div><div class="form-group"><label>وقت الدوام <span>*</span></label><div class="time-grid"><div><small class="time-label">🕐 وقت الدخول</small><input type="time" id="editTimeIn" required></div><div><small class="time-label">🕕 وقت الخروج</small><input type="time" id="editTimeOut" required></div></div></div><div class="form-group"><label>يوم العطلة</label><select id="editOffDay"><option>الجمعة</option><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select></div><div class="form-group"><label>الدور</label><select id="editRole"><option value="employee">👤 موظف</option><option value="hr">👥 HR</option><option value="manager">👔 مدير</option><option value="admin">👑 مدير عام</option></select></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal('editEmployeeModal')">❌ إلغاء</button><button type="submit" class="btn btn-primary">✅ حفظ</button></div></form></div></div></div>
@@ -392,7 +390,6 @@ th,td{padding:12px 14px;font-size:13px}
 <div class="modal-overlay" id="addDeductionModal"><div class="modal"><div class="modal-header"><h2>⚠️ إضافة خصم</h2><button class="modal-close" onclick="closeModal('addDeductionModal')">✕</button></div><div class="modal-body"><form onsubmit="event.preventDefault(); addDeduction();"><div class="form-group"><label>الموظف <span>*</span></label><select id="dedEmployee" required></select></div><div class="form-group"><label>مبلغ الخصم (دينار) <span>*</span></label><input type="number" id="dedAmount" placeholder="50000" required min="1000"></div><div class="form-group"><label>السبب <span>*</span></label><select id="dedReason" required><option value="">اختر...</option><option value="تأخير">⏰ تأخير</option><option value="غياب">❌ غياب</option><option value="مخالفة">🚫 مخالفة</option><option value="سلفة">💵 خصم سلفة</option><option value="أخرى">📝 أخرى</option></select></div><div class="form-group"><label>ملاحظات</label><textarea id="dedNotes" placeholder="تفاصيل إضافية..."></textarea></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal('addDeductionModal')">❌ إلغاء</button><button type="submit" class="btn btn-primary">✅ إضافة</button></div></form></div></div></div>
 
 <div class="toast" id="toast">تم بنجاح</div>
-
 <script>
 // ============ إعدادات Firebase ============
 const firebaseConfig = {
@@ -405,16 +402,19 @@ const firebaseConfig = {
 };
 
 let db = null;
+let auth = null;
 let firebaseReady = false;
 try {
   if (typeof firebase !== 'undefined' && firebase.initializeApp) {
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
+    auth = firebase.auth ? firebase.auth() : null;
     firebaseReady = true;
     console.log('✅ Firebase متصل');
   }
 } catch (e) { console.warn('⚠️ Firebase غير متصل:', e.message); }
 
+// ============ الثوابت ============
 const DEFAULT_ACCOUNTS = [
   { username: 'salam.', password: '123456789', name: 'سلام عبد الهادي', title: 'المدير العام', initial: 'س', role: 'admin', isAdmin: true, canManage: true, phone: '07814411918' },
   { username: 'ali.', password: '12345678', name: 'علي عبد الكريم', title: 'المدير', initial: 'ع', role: 'manager', isAdmin: true, canManage: true, phone: '07801363661' },
@@ -429,6 +429,7 @@ const DEFAULT_EMPLOYEES = [
 
 const SYNC_KEYS = ['accounts', 'employees', 'tasks', 'attendance', 'leaves', 'loans', 'deductions', 'notifications'];
 
+// ============ الحفظ والمزامنة ============
 function saveLocal(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -495,42 +496,7 @@ function refreshCurrentPage() {
   updateNotificationBadge();
 }
 
-function exportBackup() {
-  const data = {};
-  SYNC_KEYS.forEach(k => { data[k] = JSON.parse(localStorage.getItem(k) || '[]'); });
-  data.user = JSON.parse(localStorage.getItem('user') || '{}');
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'ishraq-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('✅ تم تنزيل النسخة الاحتياطية');
-}
-
-function importBackup() {
-  const input = document.createElement('input');
-  input.type = 'file'; input.accept = '.json';
-  input.onchange = e => {
-    const file = e.target.files[0]; if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      try {
-        const data = JSON.parse(ev.target.result);
-        SYNC_KEYS.forEach(k => {
-          if (data[k]) { localStorage.setItem(k, JSON.stringify(data[k])); syncUp(k, data[k]); }
-        });
-        if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
-        showToast('✅ تم استرجاع البيانات');
-        setTimeout(() => location.reload(), 1000);
-      } catch (err) { showToast('❌ ملف غير صالح', 'error'); }
-    };
-    reader.readAsText(file);
-  };
-  input.click();
-}
-
+// ============ تهيئة الحسابات ============
 function ensureAccountsExist() {
   try {
     let accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
@@ -538,11 +504,6 @@ function ensureAccountsExist() {
       localStorage.setItem('accounts', JSON.stringify(DEFAULT_ACCOUNTS));
       return DEFAULT_ACCOUNTS;
     }
-    let changed = false;
-    DEFAULT_ACCOUNTS.forEach(def => {
-      if (!accounts.find(a => a.username === def.username)) { accounts.push(def); changed = true; }
-    });
-    if (changed) localStorage.setItem('accounts', JSON.stringify(accounts));
     return accounts;
   } catch (e) {
     localStorage.setItem('accounts', JSON.stringify(DEFAULT_ACCOUNTS));
@@ -559,6 +520,7 @@ function ensureEmployeesExist() {
   }
 }
 
+// ============ القوائم ============
 const ADMIN_MENU = [
   { section: 'القائمة الرئيسية' },
   { id: 'all-notifications', icon: '🔔', label: 'كل الإشعارات' },
@@ -593,6 +555,7 @@ const EMPLOYEE_MENU = [
   { id: 'rules', icon: '📜', label: 'القوانين واللوائح' }
 ];
 
+// ============ دوال مساعدة ============
 function formatTime(time24) {
   if (!time24) return '';
   const parts = time24.split(':');
@@ -621,23 +584,76 @@ function showToast(message, type = 'success') {
   setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-function doLogin() {
+// ============ تسجيل الدخول (مع Firebase Auth) ============
+async function doLogin() {
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value.trim();
   if (!username || !password) { alert('⚠️ أدخل اسم المستخدم وكلمة المرور'); return; }
+
+  const email = username.includes('@') ? username : username.replace(/\.$/, '') + '@ishraq-hr.com';
+
+  if (auth) {
+    try {
+      const cred = await auth.signInWithEmailAndPassword(email, password);
+      const user = cred.user;
+      if (!user) { alert('❌ فشل تسجيل الدخول'); return; }
+
+      let accounts = [];
+      try {
+        const snap = await db.collection('hr_data').doc('accounts').get();
+        if (snap.exists) accounts = snap.data().data || [];
+      } catch (e) { console.warn('تعذر قراءة الحسابات:', e.message); }
+
+      let account = accounts.find(a => {
+        const aEmail = a.email || (a.username ? a.username.replace(/\.$/, '') + '@ishraq-hr.com' : '');
+        return aEmail.toLowerCase() === email.toLowerCase();
+      });
+
+      if (!account) {
+        const baseName = username.replace(/\.$/, '');
+        account = accounts.find(a => a.username && a.username.replace(/\.$/, '') === baseName) || {
+          username: username, email: email, name: baseName, title: 'موظف',
+          initial: baseName.charAt(0).toUpperCase(), role: 'employee',
+          isAdmin: false, canManage: false, phone: ''
+        };
+      }
+
+      const userData = {
+        name: account.name, title: account.title, initial: account.initial,
+        role: account.role, isAdmin: account.isAdmin, canManage: account.canManage,
+        phone: account.phone, username: account.username, email: email
+      };
+      localStorage.setItem('user', JSON.stringify(userData));
+      startApp();
+      return;
+    } catch (err) {
+      if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+        alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة');
+      } else if (err.code === 'auth/too-many-requests') {
+        alert('⛔ محاولات كثيرة — انتظر قليلاً');
+      } else {
+        console.error('Login error:', err);
+        alert('❌ خطأ في تسجيل الدخول: ' + err.message);
+      }
+      return;
+    }
+  }
+
+  // Fallback قديم إذا Firebase Auth غير مفعل
   const accounts = ensureAccountsExist();
   const account = accounts.find(a => a.username.trim() === username && a.password.trim() === password);
-  if (!account) {
-    alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة');
-    return;
-  }
+  if (!account) { alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة'); return; }
   const user = { name: account.name, title: account.title, initial: account.initial, role: account.role, isAdmin: account.isAdmin, canManage: account.canManage, phone: account.phone, username: account.username };
   localStorage.setItem('user', JSON.stringify(user));
   startApp();
 }
 
-function logout() {
-  if (confirm('هل تريد تسجيل الخروج؟')) { localStorage.removeItem('user'); location.reload(); }
+async function logout() {
+  if (confirm('هل تريد تسجيل الخروج؟')) {
+    try { if (auth) await auth.signOut(); } catch (e) {}
+    localStorage.removeItem('user');
+    location.reload();
+  }
 }
 
 function startApp() {
@@ -743,6 +759,7 @@ function renderPage(pageId, user) {
   }
 }
 
+// ============ دوال الموظفين ============
 function addEmployee() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.canManage) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
@@ -834,6 +851,7 @@ function deleteEmployee(idx) {
   setTimeout(() => navigateTo('employees'), 500);
 }
 
+// ============ دوال التاسكات ============
 function loadEmployeesCheckboxes(containerId, selected = []) {
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
   const container = document.getElementById(containerId);
@@ -962,6 +980,7 @@ function changeTaskStatus(idx, status) {
   setTimeout(() => navigateTo(user.isAdmin ? 'tasks' : 'emp-tasks'), 300);
 }
 
+// ============ كلمة المرور ============
 function changePassword() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.username) { showToast('⚠️ غير مسجل', 'error'); return; }
@@ -982,6 +1001,7 @@ function changePassword() {
   ['currentPassword','newPassword','confirmPassword'].forEach(id => document.getElementById(id).value = '');
 }
 
+// ============ الصورة الشخصية ============
 let pendingPhoto = null;
 function openChangePhoto() {
   pendingPhoto = null;
@@ -1035,6 +1055,7 @@ function savePhoto() {
 }
 function cancelPhoto() { pendingPhoto = null; document.getElementById('photoActions').style.display = 'none'; closeModal('changePhotoModal'); }
 
+// ============ الإجازات والسلف ============
 function submitLeave() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const type = document.getElementById('leaveType').value;
@@ -1120,6 +1141,7 @@ function rejectLoan(idx) {
   navigateTo('loans');
 }
 
+// ============ إدارة الحسابات ============
 function addAccount() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.isAdmin) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
@@ -1158,7 +1180,7 @@ function viewAccount(idx) {
   alert(`👤 ${acc.name}\n🆔 ${acc.username}\n🔒 ${acc.password}\n📱 ${acc.phone}\n🎭 ${acc.title}`);
 }
 
-// ============ السيلفي مع الموقع والحماية ============
+// ============ السيلفي مع الموقع ============
 let selfieStream = null;
 let selfieData = null;
 let selfieGPS = null;
@@ -1300,6 +1322,15 @@ function cancelSelfie() {
   showToast('❌ تم الإلغاء', 'error');
 }
 
+function viewSelfie(time) {
+  const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+  const record = attendance.find(a => a.time === time);
+  if (!record || !record.photo) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<html dir="rtl"><head><title>صورة الحضور</title></head><body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${record.photo}" style="max-width:100%;max-height:100vh;"></body></html>`);
+}
+
+// ============ الخصومات ============
 function openAddDeductionModal() {
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
   const sel = document.getElementById('dedEmployee');
@@ -1337,6 +1368,7 @@ function deleteDeduction(idx) {
   navigateTo('deductions');
 }
 
+// ============ الإشعارات ============
 function getNotifications() { return JSON.parse(localStorage.getItem('notifications') || '[]'); }
 function saveNotifications(notifs) { saveLocal('notifications', notifs); updateNotificationBadge(); }
 function addNotification({ title, body, type = 'info', icon = '🔔', target, sender, action = null }) {
@@ -1446,6 +1478,7 @@ function formatTimeAgo(dateStr) {
   return date.toLocaleDateString('ar-EG');
 }
 
+// ============ صفحة كل الإشعارات ============
 let notifFilter = 'all';
 let notifTypeFilter = 'all';
 let notifSearchQuery = '';
@@ -1804,6 +1837,7 @@ function renderMyLoan(user) {
   return `<div style="margin-bottom:16px;text-align:center;"><button class="btn btn-primary" onclick="openModal('addLoanModal')" style="justify-content:center;">➕ طلب سلفة جديد</button></div><div class="stats-grid"><div class="stat-card"><div class="stat-icon">💵</div><div class="stat-value">${loans.length}</div><div class="stat-label">إجمالي طلباتي</div></div><div class="stat-card warning"><div class="stat-icon">⏳</div><div class="stat-value">${pending}</div><div class="stat-label">معلقة</div></div><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${approved}</div><div class="stat-label">موافق</div></div><div class="stat-card purple"><div class="stat-icon">💰</div><div class="stat-value">${totalApproved.toLocaleString()}<small> د.ع</small></div><div class="stat-label">الإجمالي</div></div></div><div class="table-container"><div class="table-header"><h3>💵 سلفتي</h3></div><div class="table-wrapper"><table><thead><tr><th>المبلغ</th><th>الأقساط</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>${loans.slice().reverse().map(l => { const s = statusMap[l.status] || statusMap.pending; return `<tr><td><span class="money">${Number(l.amount).toLocaleString()} د.ع</span></td><td>${l.installments} قسط</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;">${l.reason}</td><td><span class="badge ${s.class}">${s.label}</span></td></tr>`; }).join('') || '<tr><td colspan="4" style="text-align:center;padding:40px;color:var(--text-light);">لا يوجد طلبات</td></tr>'}</tbody></table></div></div>`;
 }
 
+// ============ التقارير ============
 function getWeekRange(offsetWeeks = 0) {
   const now = new Date();
   const day = now.getDay();
@@ -1953,14 +1987,44 @@ function exportEmpReportPDF(weekOffset) {
   showToast('✅ تم تصدير تقريرك');
 }
 
-// 🛡️ حماية ضد فتح أدوات المطور
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('keydown', e => {
-  if (e.key === 'F12') e.preventDefault();
-  if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) e.preventDefault();
-  if (e.ctrlKey && e.key === 'U') e.preventDefault();
-});
+// ============ النسخ الاحتياطي ============
+function exportBackup() {
+  const data = {};
+  SYNC_KEYS.forEach(k => { data[k] = JSON.parse(localStorage.getItem(k) || '[]'); });
+  data.user = JSON.parse(localStorage.getItem('user') || '{}');
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ishraq-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('✅ تم تنزيل النسخة الاحتياطية');
+}
 
+function importBackup() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        SYNC_KEYS.forEach(k => {
+          if (data[k]) { localStorage.setItem(k, JSON.stringify(data[k])); syncUp(k, data[k]); }
+        });
+        if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
+        showToast('✅ تم استرجاع البيانات');
+        setTimeout(() => location.reload(), 1000);
+      } catch (err) { showToast('❌ ملف غير صالح', 'error'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ============ التشغيل ============
 window.addEventListener('DOMContentLoaded', () => {
   ensureAccountsExist();
   ensureEmployeesExist();
@@ -1981,3 +2045,25 @@ setInterval(updateNotificationBadge, 30000);
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
