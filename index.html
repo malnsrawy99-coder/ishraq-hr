@@ -9,7 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
 :root{--primary:#1e3a8a;--primary-light:#3b82f6;--primary-dark:#0f172a;--gold:#f59e0b;--bg:#f1f5f9;--card:#fff;--text:#1e293b;--text-light:#64748b;--border:#e2e8f0;--success:#10b981;--danger:#ef4444;--purple:#8b5cf6;--sidebar-width:260px}
@@ -203,39 +203,6 @@ tbody tr:hover{background:rgba(59,130,246,.03)}
 .notif-item-body{font-size:12.5px;color:var(--text-light);font-weight:600;line-height:1.5;margin-bottom:4px;white-space:pre-line}
 .notif-item-time{font-size:11px;color:var(--text-light);font-weight:700}
 .notif-item-delete{background:transparent;border:none;color:var(--text-light);cursor:pointer;padding:6px;font-size:14px;border-radius:8px;transition:.2s;flex-shrink:0}
-.notif-page-header{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid rgba(226,232,240,.5);margin-bottom:20px}
-.notif-page-header h2{font-size:18px;font-weight:800;color:var(--primary);margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.notif-page-header p{font-size:13px;color:var(--text-light);font-weight:600;margin-bottom:16px}
-.notif-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.notif-search{flex:1;min-width:200px;position:relative}
-.notif-search input{width:100%;padding:12px 16px 12px 42px;border:2px solid var(--border);border-radius:12px;font-size:14px;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);transition:.3s}
-.notif-search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text-light);pointer-events:none}
-.notif-filter{padding:12px 16px;border:2px solid var(--border);border-radius:12px;font-size:13.5px;font-weight:700;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);cursor:pointer;transition:.2s;min-width:140px}
-.notif-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.notif-tab{padding:10px 16px;border:2px solid var(--border);border-radius:12px;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;background:var(--card);color:var(--text-light);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;min-height:44px}
-.notif-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(30,58,138,.25)}
-.notif-tab-count{background:rgba(255,255,255,.25);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:800}
-.notif-tab:not(.active) .notif-tab-count{background:var(--bg);color:var(--text-light)}
-.notif-page-list{background:var(--card);border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid rgba(226,232,240,.5);overflow:hidden}
-.notif-page-item{padding:18px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--border);transition:.2s;position:relative;cursor:pointer}
-.notif-page-item:hover{background:var(--bg)}
-.notif-page-item.unread{background:rgba(59,130,246,.05)}
-.notif-page-item.unread::before{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--primary-light)}
-.notif-page-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:var(--bg)}
-.notif-page-content{flex:1;min-width:0}
-.notif-page-title{font-size:14.5px;font-weight:800;color:var(--text);margin-bottom:5px;line-height:1.4}
-.notif-page-body{font-size:13px;color:var(--text-light);font-weight:600;line-height:1.6;margin-bottom:8px;white-space:pre-line}
-.notif-page-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--text-light);font-weight:700}
-.notif-page-actions{display:flex;gap:6px;flex-shrink:0}
-.notif-page-action{width:36px;height:36px;border-radius:10px;border:none;background:var(--bg);color:var(--text-light);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:.2s}
-.notif-page-action:hover{background:var(--primary-light);color:#fff}
-.notif-page-empty{padding:70px 20px;text-align:center}
-.notif-page-empty-icon{font-size:70px;margin-bottom:16px;opacity:.4}
-.notif-page-empty-title{font-size:17px;font-weight:800;color:var(--text);margin-bottom:8px}
-.notif-page-empty-text{font-size:13.5px;color:var(--text-light);font-weight:600}
-.notif-date-group{padding:12px 20px;background:var(--bg);font-size:12.5px;font-weight:800;color:var(--primary);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2}
-.notif-bulk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.notif-bulk-btn{padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:700;font-family:'Cairo',sans-serif;background:var(--card);color:var(--text);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;min-height:40px}
 @media (max-width:1024px){:root{--sidebar-width:220px}.nav-item{font-size:14px;padding:12px 18px}}
 @media (max-width:768px){
 .sidebar{transform:translateX(100%);width:280px;max-width:85vw;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
@@ -270,11 +237,6 @@ th,td{padding:12px 14px;font-size:13px}
 .modal{border-radius:22px 22px 0 0;max-height:88vh}
 .modal-header{border-radius:22px 22px 0 0}
 .notif-dropdown{top:62px;left:10px;right:10px;width:auto;max-width:calc(100vw - 20px);max-height:80vh;border-radius:18px}
-.notif-page-item{padding:14px 16px;gap:12px}
-.notif-page-icon{width:42px;height:42px;font-size:19px}
-.notif-toolbar{flex-direction:column;align-items:stretch}
-.notif-search{min-width:auto}
-.notif-filter{width:100%}
 }
 @media (max-width:380px){
 .stats-grid{grid-template-columns:1fr}
@@ -366,6 +328,7 @@ th,td{padding:12px 14px;font-size:13px}
   </div>
   <div class="notif-list" id="notifList"></div>
 </div>
+
 <div class="modal-overlay" id="addEmployeeModal"><div class="modal"><div class="modal-header"><h2>➕ إضافة موظف جديد</h2><button class="modal-close" onclick="closeModal('addEmployeeModal')">✕</button></div><div class="modal-body"><form onsubmit="event.preventDefault(); addEmployee();"><div class="form-group"><label>الاسم الكامل <span>*</span></label><input type="text" id="empName" placeholder="أحمد محمد علي" required></div><div class="form-group"><label>رقم الهاتف <span>*</span></label><input type="tel" id="empPhone" placeholder="0770 123 4567" required></div><div class="form-group"><label>الراتب الأسبوعي (دينار) <span>*</span></label><input type="number" id="empSalary" placeholder="350000" required min="0"></div><div class="form-group"><label>وقت الدوام <span>*</span></label><div class="time-grid"><div><small class="time-label">🕐 وقت الدخول</small><input type="time" id="empTimeIn" value="10:00" required></div><div><small class="time-label">🕕 وقت الخروج</small><input type="time" id="empTimeOut" value="22:00" required></div></div></div><div class="form-group"><label>يوم العطلة الأسبوعية</label><select id="empOffDay"><option>الجمعة</option><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select></div><div class="form-group"><label>الدور <span>*</span></label><select id="empRole" required><option value="employee">👤 موظف</option><option value="hr">👥 HR</option><option value="manager">👔 مدير</option><option value="admin">👑 مدير عام</option></select></div><div class="form-group" style="background:linear-gradient(135deg,rgba(59,130,246,.05),rgba(30,58,138,.03));padding:14px;border-radius:12px;border:1px dashed rgba(59,130,246,.3);margin-top:8px;"><label style="color:var(--primary);font-size:13.5px;margin-bottom:12px;">🔐 حساب الدخول (للنظام)</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><small class="time-label" style="font-size:11.5px;color:var(--text-light);font-weight:700;display:block;margin-bottom:4px;">🆔 اسم المستخدم *</small><input type="text" id="empUsername" placeholder="ahmed.m" required autocomplete="off"></div><div><small class="time-label" style="font-size:11.5px;color:var(--text-light);font-weight:700;display:block;margin-bottom:4px;">🔒 كلمة المرور *</small><input type="text" id="empPassword" placeholder="123456" required autocomplete="off"></div></div></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal('addEmployeeModal')">❌ إلغاء</button><button type="submit" class="btn btn-primary">✅ إضافة</button></div></form></div></div></div>
 
 <div class="modal-overlay" id="editEmployeeModal"><div class="modal"><div class="modal-header"><h2>✏️ تعديل الموظف</h2><button class="modal-close" onclick="closeModal('editEmployeeModal')">✕</button></div><div class="modal-body"><form onsubmit="event.preventDefault(); saveEmployeeEdit();"><input type="hidden" id="editIndex"><div class="form-group"><label>الاسم الكامل <span>*</span></label><input type="text" id="editName" required></div><div class="form-group"><label>رقم الهاتف <span>*</span></label><input type="tel" id="editPhone" required></div><div class="form-group"><label>الراتب الأسبوعي <span>*</span></label><input type="number" id="editSalary" required min="0"></div><div class="form-group"><label>وقت الدوام <span>*</span></label><div class="time-grid"><div><small class="time-label">🕐 وقت الدخول</small><input type="time" id="editTimeIn" required></div><div><small class="time-label">🕕 وقت الخروج</small><input type="time" id="editTimeOut" required></div></div></div><div class="form-group"><label>يوم العطلة</label><select id="editOffDay"><option>الجمعة</option><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select></div><div class="form-group"><label>الدور</label><select id="editRole"><option value="employee">👤 موظف</option><option value="hr">👥 HR</option><option value="manager">👔 مدير</option><option value="admin">👑 مدير عام</option></select></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal('editEmployeeModal')">❌ إلغاء</button><button type="submit" class="btn btn-primary">✅ حفظ</button></div></form></div></div></div>
@@ -401,9 +364,11 @@ const firebaseConfig = {
   messagingSenderId: "175247669166",
   appId: "1:175247669166:web:02f7ee0b63eb89e284ba3f"
 };
+
 let db = null;
 let auth = null;
 let firebaseReady = false;
+
 try {
   if (typeof firebase !== 'undefined' && firebase.initializeApp) {
     firebase.initializeApp(firebaseConfig);
@@ -496,7 +461,7 @@ function refreshCurrentPage() {
   updateNotificationBadge();
 }
 
-// ============ تهيئة الحسابات ============
+// ============ الحسابات والموظفين الافتراضيين ============
 function ensureAccountsExist() {
   try {
     let accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
@@ -584,25 +549,31 @@ function showToast(message, type = 'success') {
   setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
+// ============ تسجيل الدخول (مع Firebase Auth) ============
 async function doLogin() {
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value.trim();
   if (!username || !password) { alert('⚠️ أدخل اسم المستخدم وكلمة المرور'); return; }
+
   const email = username.includes('@') ? username : username.replace(/\.$/, '') + '@ishraq-hr.com';
+
   if (auth) {
     try {
       const cred = await auth.signInWithEmailAndPassword(email, password);
-      const user = cred.user;
-      if (!user) { alert('❌ فشل تسجيل الدخول'); return; }
+      const firebaseUser = cred.user;
+      if (!firebaseUser) { alert('❌ فشل تسجيل الدخول'); return; }
+
       let accounts = [];
       try {
         const snap = await db.collection('hr_data').doc('accounts').get();
         if (snap.exists) accounts = snap.data().data || [];
       } catch (e) { console.warn('تعذر قراءة الحسابات:', e.message); }
+
       let account = accounts.find(a => {
         const aEmail = a.email || (a.username ? a.username.replace(/\.$/, '') + '@ishraq-hr.com' : '');
         return aEmail.toLowerCase() === email.toLowerCase();
       });
+
       if (!account) {
         const baseName = username.replace(/\.$/, '');
         account = accounts.find(a => a.username && a.username.replace(/\.$/, '') === baseName) || {
@@ -611,6 +582,7 @@ async function doLogin() {
           isAdmin: false, canManage: false, phone: ''
         };
       }
+
       const userData = {
         name: account.name, title: account.title, initial: account.initial,
         role: account.role, isAdmin: account.isAdmin, canManage: account.canManage,
@@ -631,45 +603,8 @@ async function doLogin() {
       return;
     }
   }
-  // Fallback (احتياطي)
-  const accounts = ensureAccountsExist();
-  const account = accounts.find(a => a.username.trim() === username && a.password.trim() === password);
-  if (!account) { alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة'); return; }
-  const user = { name: account.name, title: account.title, initial: account.initial, role: account.role, isAdmin: account.isAdmin, canManage: account.canManage, phone: account.phone, username: account.username };
-  localStorage.setItem('user', JSON.stringify(user));
-  startApp();
-}
-      if (!account) {
-        const baseName = username.replace(/\.$/, '');
-        account = accounts.find(a => a.username && a.username.replace(/\.$/, '') === baseName) || {
-          username: username, email: email, name: baseName, title: 'موظف',
-          initial: baseName.charAt(0).toUpperCase(), role: 'employee',
-          isAdmin: false, canManage: false, phone: ''
-        };
-      }
 
-      const userData = {
-        name: account.name, title: account.title, initial: account.initial,
-        role: account.role, isAdmin: account.isAdmin, canManage: account.canManage,
-        phone: account.phone, username: account.username, email: email
-      };
-      localStorage.setItem('user', JSON.stringify(userData));
-      startApp();
-      return;
-    } catch (err) {
-      if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
-        alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة');
-      } else if (err.code === 'auth/too-many-requests') {
-        alert('⛔ محاولات كثيرة — انتظر قليلاً');
-      } else {
-        console.error('Login error:', err);
-        alert('❌ خطأ في تسجيل الدخول: ' + err.message);
-      }
-      return;
-    }
-  }
-
-  // Fallback قديم إذا Firebase Auth غير مفعل
+  // Fallback (احتياطي إذا Auth غير مفعل)
   const accounts = ensureAccountsExist();
   const account = accounts.find(a => a.username.trim() === username && a.password.trim() === password);
   if (!account) { alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة'); return; }
@@ -789,7 +724,7 @@ function renderPage(pageId, user) {
   }
 }
 
-// ============ دوال الموظفين ============
+// ============ الموظفين ============
 function addEmployee() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.canManage) { showToast('⛔ ليس لديك صلاحية', 'error'); return; }
@@ -881,7 +816,7 @@ function deleteEmployee(idx) {
   setTimeout(() => navigateTo('employees'), 500);
 }
 
-// ============ دوال التاسكات ============
+// ============ التاسكات ============
 function loadEmployeesCheckboxes(containerId, selected = []) {
   const emps = JSON.parse(localStorage.getItem('employees') || '[]');
   const container = document.getElementById(containerId);
@@ -1209,8 +1144,7 @@ function viewAccount(idx) {
   const acc = accounts[idx]; if (!acc) return;
   alert(`👤 ${acc.name}\n🆔 ${acc.username}\n🔒 ${acc.password}\n📱 ${acc.phone}\n🎭 ${acc.title}`);
 }
-
-// ============ السيلفي مع الموقع ============
+  // ============ السيلفي مع الموقع ============
 let selfieStream = null;
 let selfieData = null;
 let selfieGPS = null;
@@ -1527,7 +1461,7 @@ function renderAllNotifications(user) {
     danger: allNotifs.filter(n => n.type === 'danger').length,
     info: allNotifs.filter(n => n.type === 'info').length
   };
-  return `<div class="notif-page-header"><h2>🔔 كل الإشعارات</h2><p>إجمالي ${allNotifs.length} إشعار • ${unreadCount} غير مقروء • ${readCount} مقروء</p><div class="notif-toolbar"><div class="notif-search"><span class="notif-search-icon">🔍</span><input type="text" id="notifSearchInput" placeholder="ابحث في الإشعارات..." oninput="applyNotifFilters()" value="${notifSearchQuery}"></div><select class="notif-filter" id="notifTypeFilter" onchange="applyNotifFilters()"><option value="all" ${notifTypeFilter === 'all' ? 'selected' : ''}>📋 كل الأنواع (${allNotifs.length})</option><option value="success" ${notifTypeFilter === 'success' ? 'selected' : ''}>✅ نجاح (${typeCounts.success})</option><option value="warning" ${notifTypeFilter === 'warning' ? 'selected' : ''}>⚠️ تحذير (${typeCounts.warning})</option><option value="danger" ${notifTypeFilter === 'danger' ? 'selected' : ''}>❌ خطر (${typeCounts.danger})</option><option value="info" ${notifTypeFilter === 'info' ? 'selected' : ''}>ℹ️ معلومة (${typeCounts.info})</option></select></div><div class="notif-bulk-actions"><button class="notif-bulk-btn" onclick="markAllNotificationsRead()">✓ تحديد الكل كمقروء</button><button class="notif-bulk-btn danger" onclick="deleteAllNotifications()">🗑️ حذف الكل</button></div></div><div class="notif-tabs"><button class="notif-tab ${notifFilter === 'all' ? 'active' : ''}" onclick="setNotifFilter('all')">📋 الكل <span class="notif-tab-count">${allNotifs.length}</span></button><button class="notif-tab ${notifFilter === 'unread' ? 'active' : ''}" onclick="setNotifFilter('unread')">🔵 غير مقروء <span class="notif-tab-count">${unreadCount}</span></button><button class="notif-tab ${notifFilter === 'read' ? 'active' : ''}" onclick="setNotifFilter('read')">✓ مقروء <span class="notif-tab-count">${readCount}</span></button></div><div class="notif-page-list" id="notifPageList">${renderFilteredNotifications()}</div>`;
+  return `<div style="background:var(--card);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid var(--border);"><h2 style="font-size:18px;font-weight:800;color:var(--primary);margin-bottom:6px;">🔔 كل الإشعارات</h2><p style="font-size:13px;color:var(--text-light);font-weight:600;margin-bottom:16px;">إجمالي ${allNotifs.length} إشعار • ${unreadCount} غير مقروء • ${readCount} مقروء</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;"><div style="flex:1;min-width:200px;position:relative;"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text-light);pointer-events:none;">🔍</span><input type="text" id="notifSearchInput" placeholder="ابحث في الإشعارات..." oninput="applyNotifFilters()" value="${notifSearchQuery}" style="width:100%;padding:12px 16px 12px 42px;border:2px solid var(--border);border-radius:12px;font-size:14px;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);"></div><select id="notifTypeFilter" onchange="applyNotifFilters()" style="padding:12px 16px;border:2px solid var(--border);border-radius:12px;font-size:13.5px;font-weight:700;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);cursor:pointer;min-width:140px;"><option value="all" ${notifTypeFilter === 'all' ? 'selected' : ''}>📋 كل الأنواع (${allNotifs.length})</option><option value="success" ${notifTypeFilter === 'success' ? 'selected' : ''}>✅ نجاح (${typeCounts.success})</option><option value="warning" ${notifTypeFilter === 'warning' ? 'selected' : ''}>⚠️ تحذير (${typeCounts.warning})</option><option value="danger" ${notifTypeFilter === 'danger' ? 'selected' : ''}>❌ خطر (${typeCounts.danger})</option><option value="info" ${notifTypeFilter === 'info' ? 'selected' : ''}>ℹ️ معلومة (${typeCounts.info})</option></select></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><button onclick="markAllNotificationsRead()" style="padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:700;font-family:'Cairo',sans-serif;background:var(--card);color:var(--text);cursor:pointer;">✓ تحديد الكل كمقروء</button><button onclick="deleteAllNotifications()" style="padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:700;font-family:'Cairo',sans-serif;background:var(--card);color:var(--text);cursor:pointer;">🗑️ حذف الكل</button></div></div><div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;"><button class="notif-tab ${notifFilter === 'all' ? 'active' : ''}" onclick="setNotifFilter('all')">📋 الكل <span class="notif-tab-count">${allNotifs.length}</span></button><button class="notif-tab ${notifFilter === 'unread' ? 'active' : ''}" onclick="setNotifFilter('unread')">🔵 غير مقروء <span class="notif-tab-count">${unreadCount}</span></button><button class="notif-tab ${notifFilter === 'read' ? 'active' : ''}" onclick="setNotifFilter('read')">✓ مقروء <span class="notif-tab-count">${readCount}</span></button></div><div class="notif-page-list" id="notifPageList" style="background:var(--card);border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid var(--border);overflow:hidden;">${renderFilteredNotifications()}</div>`;
 }
 function renderAllNotificationsPage() {
   const list = document.getElementById('notifPageList');
@@ -1541,8 +1475,6 @@ function renderAllNotificationsPage() {
     tabs[1].querySelector('.notif-tab-count').textContent = unreadCount;
     tabs[2].querySelector('.notif-tab-count').textContent = readCount;
   }
-  const p = document.querySelector('.notif-page-header p');
-  if (p) p.textContent = `إجمالي ${allNotifs.length} إشعار • ${unreadCount} غير مقروء • ${readCount} مقروء`;
 }
 function setNotifFilter(filter) {
   notifFilter = filter;
@@ -1569,8 +1501,7 @@ function getFilteredNotifications() {
 function renderFilteredNotifications() {
   const notifs = getFilteredNotifications();
   if (notifs.length === 0) {
-    if (notifSearchQuery.trim() || notifTypeFilter !== 'all' || notifFilter !== 'all') return `<div class="notif-page-empty"><div class="notif-page-empty-icon">🔍</div><div class="notif-page-empty-title">لا توجد نتائج</div><div class="notif-page-empty-text">جرّب تغيير الفلاتر أو البحث بكلمة أخرى</div></div>`;
-    return `<div class="notif-page-empty"><div class="notif-page-empty-icon">🔔</div><div class="notif-page-empty-title">لا يوجد إشعارات</div><div class="notif-page-empty-text">لم تستلم أي إشعارات حتى الآن</div></div>`;
+    return `<div style="padding:70px 20px;text-align:center;"><div style="font-size:70px;margin-bottom:16px;opacity:.4;">🔔</div><div style="font-size:17px;font-weight:800;margin-bottom:8px;">لا يوجد إشعارات</div><div style="font-size:13.5px;color:var(--text-light);font-weight:600;">لم تستلم أي إشعارات حتى الآن</div></div>`;
   }
   const groups = {};
   notifs.forEach(n => {
@@ -1651,11 +1582,10 @@ function renderTasks(user) {
   const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
   const total = tasks.length;
   const completed = tasks.filter(t => t.status === 'completed').length;
-  const pending = tasks.filter(t => t.status === 'pending').length;
   const inprogress = tasks.filter(t => t.status === 'inprogress').length;
   const cancelled = tasks.filter(t => t.status === 'cancelled').length;
   let taskCards = '';
-  if (tasks.length === 0) taskCards = `<div class="table-container" style="padding:60px 20px;text-align:center;"><div style="font-size:60px;margin-bottom:15px;opacity:0.4;">📋</div><h3 style="font-size:18px;margin-bottom:8px;">لا يوجد تاسكات</h3><p style="font-size:13.5px;color:var(--text-light);margin-bottom:20px;">ابدأ بإضافة تاسك جديد</p><button class="btn btn-primary" onclick="openAddTaskModal()" style="justify-content:center;">➕ إضافة تاسك</button></div>`;
+  if (tasks.length === 0) taskCards = `<div class="table-container" style="padding:60px 20px;text-align:center;"><div style="font-size:60px;margin-bottom:15px;opacity:0.4;">📋</div><h3 style="font-size:18px;margin-bottom:8px;">لا يوجد تاسكات</h3><button class="btn btn-primary" onclick="openAddTaskModal()" style="justify-content:center;">➕ إضافة تاسك</button></div>`;
   else {
     taskCards = tasks.map((task, idx) => {
       const emps = JSON.parse(localStorage.getItem('employees') || '[]');
@@ -1763,7 +1693,6 @@ function renderLoans() {
   const loans = JSON.parse(localStorage.getItem('loans') || '[]');
   const pending = loans.filter(l => l.status === 'pending').length;
   const approved = loans.filter(l => l.status === 'approved').length;
-  const rejected = loans.filter(l => l.status === 'rejected').length;
   const totalApproved = loans.filter(l => l.status === 'approved').reduce((s, l) => s + Number(l.amount || 0), 0);
   const statusMap = { pending: { label: '⏳ معلق', class: 'warning' }, approved: { label: '✅ موافق', class: 'success' }, rejected: { label: '❌ مرفوض', class: 'danger' } };
   return `<div class="stats-grid"><div class="stat-card"><div class="stat-icon">💵</div><div class="stat-value">${loans.length}</div><div class="stat-label">إجمالي الطلبات</div></div><div class="stat-card warning"><div class="stat-icon">⏳</div><div class="stat-value">${pending}</div><div class="stat-label">معلقة</div></div><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${approved}</div><div class="stat-label">موافق</div></div><div class="stat-card purple"><div class="stat-icon">💰</div><div class="stat-value">${totalApproved.toLocaleString()}<small> د.ع</small></div><div class="stat-label">إجمالي السلف</div></div></div><div class="table-container"><div class="table-header"><h3>💵 طلبات السلف</h3></div><div class="table-wrapper"><table><thead><tr><th>الموظف</th><th>المبلغ</th><th>الأقساط</th><th>السبب</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${loans.slice().reverse().map((l, ri) => { const idx = loans.length - 1 - ri; const s = statusMap[l.status] || statusMap.pending; return `<tr><td>${l.name || '—'}</td><td><span class="money">${Number(l.amount).toLocaleString()} د.ع</span></td><td>${l.installments} قسط</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;">${l.reason}</td><td><span class="badge ${s.class}">${s.label}</span></td><td>${l.status === 'pending' ? `<button class="btn btn-primary" style="padding:6px 10px;font-size:12px;min-height:32px;" onclick="approveLoan(${idx})">✅</button><button class="btn" style="padding:6px 10px;font-size:12px;min-height:32px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;" onclick="rejectLoan(${idx})">❌</button>` : '—'}</td></tr>`; }).join('') || '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-light);">لا يوجد طلبات</td></tr>'}</tbody></table></div></div>`;
@@ -1807,7 +1736,7 @@ function renderEmpDashboard(user) {
   const leaves = JSON.parse(localStorage.getItem('leaves') || '[]').filter(l => l.name === user.name);
   const loans = JSON.parse(localStorage.getItem('loans') || '[]').filter(l => l.name === user.name);
   const emp = emps[myIndex];
-  return `<div class="fingerprint-section"><h2>👋 مرحباً ${user.name}</h2><p>${user.title} — ⏰ الدوام المفتوح 10:00 ص → 10:00 م</p><button class="fingerprint-btn" onclick="startSelfieFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg></button><p style="margin-top:25px;">اضغط للبصم 📸 (في أي وقت)</p></div><div class="stats-grid"><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${todayAtt}</div><div class="stat-label">بصمات اليوم</div></div><div class="stat-card"><div class="stat-icon">📋</div><div class="stat-value">${myTasks.length}</div><div class="stat-label">تاسكاتي</div></div><div class="stat-card warning"><div class="stat-icon">🎯</div><div class="stat-value">${myCompleted}</div><div class="stat-label">مكتملة</div></div><div class="stat-card purple"><div class="stat-icon">💰</div><div class="stat-value">${emp ? Number(emp.salary).toLocaleString() : 0}<small> د.ع</small></div><div class="stat-label">راتبي</div></div></div><div class="table-container"><div class="table-header"><h3>📊 ملخص سريع</h3></div><div style="padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;"><div style="background:var(--bg);padding:14px;border-radius:12px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">🏖️</div><div style="font-size:18px;font-weight:800;">${leaves.length}</div><div style="font-size:12px;color:var(--text-light);font-weight:600;">طلبات إجازة</div></div><div style="background:var(--bg);padding:14px;border-radius:12px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">💵</div><div style="font-size:18px;font-weight:800;">${loans.length}</div><div style="font-size:12px;color:var(--text-light);font-weight:600;">طلبات سلفة</div></div><div style="background:var(--bg);padding:14px;border-radius:12px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">🕐</div><div style="font-size:18px;font-weight:800;">${attendance.length}</div><div style="font-size:12px;color:var(--text-light);font-weight:600;">إجمالي البصمات</div></div></div></div>`;
+  return `<div class="fingerprint-section"><h2>👋 مرحباً ${user.name}</h2><p>${user.title} — ⏰ الدوام المفتوح 10:00 ص → 10:00 م</p><button class="fingerprint-btn" onclick="startSelfieFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg></button><p style="margin-top:25px;">اضغط للبصم 📸 (في أي وقت)</p></div><div class="stats-grid"><div class="stat-card success"><div class="stat-icon">✅</div><div class="stat-value">${todayAtt}</div><div class="stat-label">بصمات اليوم</div></div><div class="stat-card"><div class="stat-icon">📋</div><div class="stat-value">${myTasks.length}</div><div class="stat-label">تاسكاتي</div></div><div class="stat-card warning"><div class="stat-icon">🎯</div><div class="stat-value">${myCompleted}</div><div class="stat-label">مكتملة</div></div><div class="stat-card purple"><div class="stat-icon">💰</div><div class="stat-value">${emp ? Number(emp.salary).toLocaleString() : 0}<small> د.ع</small></div><div class="stat-label">راتبي</div></div></div>`;
 }
 
 function renderEmpProfile(user) {
@@ -2075,25 +2004,3 @@ setInterval(updateNotificationBadge, 30000);
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
